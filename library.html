@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library · AC Jones</title>
+<meta name="description" content="Notes and reflections on how AI agents are built, what they know and how they are put to work.">
+<meta property="og:title" content="Library · AC Jones">
+<meta property="og:description" content="Notes and reflections on how AI agents are built, what they know and how they are put to work.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E4E1DA">
+<link rel="canonical" href="https://acjonesadvisory.com/library.html">
+<link rel="alternate" type="application/rss+xml" title="AC Jones" href="./feed.xml">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem('acj-marks')==='off')document.documentElement.classList.add('marks-off')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/styles.css">
+<link rel="stylesheet" href="./assets/marks.css">
+<link rel="stylesheet" href="./assets/figures.css">
+<link rel="stylesheet" href="./assets/dither.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <div class="dateline"><span>Aaron C. Jones, writing from Hong Kong</span><span class="dl-right"><span class="dl-switch"><button type="button" class="marks-switch" data-marks-toggle aria-pressed="true" title="Show or hide my highlights"><span class="ms-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="ms-label">Marks</span><span class="ms-state" aria-hidden="true">on</span></button></span><span><span class="dl-k">Updated </span><time datetime="2026-12-18">18 December 2026</time></span></span></div>
+  <div class="nameplate">
+    <a class="title" href="./index.html"><span class="wordmark">AC Jones</span><span class="tagline">Notes on agentic AI</span></a>
+  </div>
+  <div class="navrow">
+    <nav class="primary" aria-label="Primary"><ul>
+      <li><a href="./library.html" aria-current="page">Library</a></li><li><a href="./topics/index.html">Topics</a></li><li><a href="./about.html">About</a></li>
+    </ul></nav>
+    <span class="nav-switch"><button type="button" class="marks-switch" data-marks-toggle aria-pressed="true" title="Show or hide my highlights"><span class="ms-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="ms-label">Marks</span><span class="ms-state" aria-hidden="true">on</span></button></span>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<section class="sect page-head">
+  <div class="label"><p class="label-h">Library</p></div>
+  <div class="sect-body"><h1 class="page-title">Everything I have filed on AI agents, in one place.</h1><p class="lede">Articles, papers, guides and talks, newest first, each with its key takeaway highlighted. Filter by topic or kind, or search.</p></div>
+</section>
+<section class="sect">
+  <div class="label"><p class="label-h">Find</p><p data-count aria-live="polite">98 sources</p></div>
+  <div class="sect-body filterable" data-filterable data-unit="source">
+    <label class="search"><span class="search-k">Search</span><input type="search" placeholder="Titles, sources and summaries" data-search autocomplete="off"></label>
+    <div class="filter-wrap"><ul class="filter" data-filter="pillar" aria-label="Filter by topic">
+    <li><button type="button" data-value="all" aria-pressed="true"><span>All topics</span><span class="count">98</span></button></li>
+    <li><button type="button" data-value="building-agents" data-topic="building-agents" aria-pressed="false"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Building</span><span class="count">37</span></button></li><li><button type="button" data-value="context-knowledge" data-topic="context-knowledge" aria-pressed="false"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Context</span><span class="count">34</span></button></li><li><button type="button" data-value="agents-at-work" data-topic="agents-at-work" aria-pressed="false"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>At work</span><span class="count">27</span></button></li>
+  </ul></div>
+    <div class="filter-wrap"><ul class="filter" data-filter="type" aria-label="Filter by kind">
+    <li><button type="button" data-value="all" aria-pressed="true"><span>All kinds</span></button></li>
+    <li><button type="button" data-value="paper" data-topic="" aria-pressed="false"><span>Papers</span></button></li><li><button type="button" data-value="article" data-topic="" aria-pressed="false"><span>Articles</span></button></li><li><button type="button" data-value="guide" data-topic="" aria-pressed="false"><span>Guides</span></button></li><li><button type="button" data-value="video" data-topic="" aria-pressed="false"><span>Videos</span></button></li><li><button type="button" data-value="release" data-topic="" aria-pressed="false"><span>Releases</span></button></li>
+  </ul></div>
+    
+    <ul class="lib refreshable" data-list data-unit="source" data-limit="20"><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="knowledge context-engineering" data-text="beyond retrieval: improving document reasoning with databricks and nvidia databricks knowledge context engineering instead of fixed-length chunks, nvidia indexed about 225,000 individual tables and paragraphs from 120,000 pages of treasury reports, and enriched each block with its report name, title and section headings before embedding it. contextual indexing alone was worth 3 points of accuracy. combined with domain instructions and persistent python, it lifted databricks genie from 67.8% to 79% on officeqa pro v2. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia" target="_blank" rel="noopener noreferrer">Beyond retrieval: Improving document reasoning with Databricks and NVIDIA</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Databricks · Article<span class="tags"> · Knowledge, Context engineering</span></span></p>
+    <p class="lr-sum">Instead of fixed-length chunks, NVIDIA indexed about 225,000 individual tables and paragraphs from 120,000 pages of Treasury reports, and <mark class="hl">enriched each block with its report name, title and section headings before embedding it</mark>. Contextual indexing alone was worth 3 points of accuracy. Combined with domain instructions and persistent Python, it lifted Databricks Genie from 67.8% to 79% on OfficeQA Pro V2.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-17">17 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="software-factories use-cases" data-text="how databricks runs 700+ software factories on omnigent databricks software factories use cases databricks defines a software factory as a line that finds work, does it, checks it, hands it to a person to approve and learns from feedback. its 700+ factories merged 46,000 prs in a month, from reliability fixes to on-call triage and support escalations. the post covers coordination patterns, workflows that stop agents skipping validation, and memory shared across harnesses. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent" target="_blank" rel="noopener noreferrer">How Databricks runs 700+ software factories on Omnigent</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Databricks · Article<span class="tags"> · Software factories, Use cases</span></span></p>
+    <p class="lr-sum">Databricks defines a software factory as a line that finds work, does it, checks it, hands it to a person to approve and learns from feedback. <mark class="hl">Its 700+ factories merged 46,000 PRs in a month</mark>, from reliability fixes to on-call triage and support escalations. The post covers coordination patterns, workflows that stop agents skipping validation, and memory shared across harnesses.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-17">17 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="knowledge skills context-engineering" data-text="how we built a data ecosystem for ai agents figma knowledge skills context engineering figma&#39;s data os is a git repository of business context and skills that every data scientist&#39;s agents read, checking personal, then team, then org directories. context and skills that someone wants to share pass an agent check and a human approval for durability, duplication, sensitivity and ownership. pointers to canonical sources such as the semantic layer replace copies, so there is one source of truth. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.figma.com/blog/how-we-built-a-data-ecosystem-for-ai-agents/" target="_blank" rel="noopener noreferrer">How we built a data ecosystem for AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Figma · Article<span class="tags"> · Knowledge, Skills, Context engineering</span></span></p>
+    <p class="lr-sum">Figma’s Data OS is a Git repository of business context and skills that every data scientist’s agents read, checking personal, then team, then org directories. Context and skills that someone wants to share pass an agent check and a human approval for durability, duplication, sensitivity and ownership. <mark class="hl">Pointers to canonical sources such as the semantic layer replace copies, so there is one source of truth</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-17">17 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="release" data-take="0" data-tags="semantics knowledge context-engineering" data-text="introducing unity ontology: the open, governed context layer for enterprise ai databricks semantics &amp; ontologies knowledge context engineering genie ontology becomes unity ontology and moves into unity catalog, so the same domains, tags and permissions that govern data now govern the context agents use. any mcp-compatible agent can read from it and add what it learns as draft pages. ontology manager is now generally available, and an initial open-source version ships in unity catalog oss. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai" target="_blank" rel="noopener noreferrer">Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Databricks · Release<span class="tags"> · Semantics &amp; ontologies, Knowledge, Context engineering</span></span></p>
+    <p class="lr-sum">Genie Ontology becomes Unity Ontology and moves into Unity Catalog, so <mark class="hl">the same domains, tags and permissions that govern data now govern the context agents use</mark>. Any MCP-compatible agent can read from it and add what it learns as draft Pages. Ontology Manager is now generally available, and an initial open-source version ships in Unity Catalog OSS.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-16">16 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="release" data-take="0" data-tags="evals" data-text="raven-1: a model for evaluating agent trajectories langchain evals langchain introduces a trajectory model built to read whole agent sessions, including ones that run to millions of tokens, and point to the evidence behind each judgment. because it is cheap enough to run on every trajectory, continuous evaluation of all production traffic becomes practical rather than checking a small sample. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener noreferrer">raven-1: a model for evaluating agent trajectories</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>LangChain · Release<span class="tags"> · Evals</span></span></p>
+    <p class="lr-sum">LangChain introduces a Trajectory Model built to read whole agent sessions, including ones that run to millions of tokens, and point to the evidence behind each judgment. Because <mark class="hl">it is cheap enough to run on every trajectory, continuous evaluation of all production traffic becomes practical</mark> rather than checking a small sample.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-16">16 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="paper" data-take="0" data-tags="use-cases governance" data-text="beyond coding agents: deploying llm agents for production operations at whatsapp meta (whatsapp) use cases governance whatsapp&#39;s waops agent investigates thousands of infrastructure alerts a month across more than a hundred services. it keeps operational knowledge as version-controlled skills that run unchanged across harnesses, with a dedicated agent identity, audited execution and human approval for risky changes. it found the exact root cause for 41% of alerts and misled on only 4%. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2612.21445" target="_blank" rel="noopener noreferrer">Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Meta (WhatsApp) · Paper<span class="tags"> · Use cases, Governance</span></span></p>
+    <p class="lr-sum">WhatsApp’s WaOps agent investigates thousands of infrastructure alerts a month across more than a hundred services. It keeps operational knowledge as version-controlled skills that run unchanged across harnesses, with a dedicated agent identity, audited execution and human approval for risky changes. <mark class="hl">It found the exact root cause for 41% of alerts and misled on only 4%</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-14">14 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="use-cases governance" data-text="how anthropic&#39;s engineers turn ideas into ai agents anthropic use cases governance the five-phase, 13-step playbook anthropic&#39;s forward deployed engineers run with enterprises to take one agent from idea to production. a prototype takes days, but most of the time to production goes to the work around the agent rather than the agent itself. it covers an agent-shaped checklist, evals built from production snapshots, acceptance criteria locked before testing, and shadow mode before go-live. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener noreferrer">How Anthropic’s engineers turn ideas into AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Use cases, Governance</span></span></p>
+    <p class="lr-sum">The five-phase, 13-step playbook Anthropic’s forward deployed engineers run with enterprises to take one agent from idea to production. A prototype takes days, but <mark class="hl">most of the time to production goes to the work around the agent rather than the agent itself</mark>. It covers an agent-shaped checklist, evals built from production snapshots, acceptance criteria locked before testing, and shadow mode before go-live.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-07">7 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="guide" data-take="0" data-tags="persistence" data-text="building persistent agents langchain persistent agents a white paper on persistent agents, which work toward a goal that outlasts any single run, stay always on, improve over time and work across people and surfaces. its central argument is that exact behaviour cannot be specified for such agents without stripping away their autonomy, so behaviour is shaped through three lenses: designed, observed and governed. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener noreferrer">Building Persistent Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>LangChain · Guide<span class="tags"> · Persistent agents</span></span></p>
+    <p class="lr-sum">A white paper on persistent agents, which work toward a goal that outlasts any single run, stay always on, improve over time and work across people and surfaces. Its central argument is that <mark class="hl">exact behaviour cannot be specified for such agents without stripping away their autonomy</mark>, so behaviour is shaped through three lenses: designed, observed and governed.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-08">8 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="harnesses" data-text="freehand: the bitter lesson comes to agent harnesses microsoft research harnesses freehand is a harness built on one rule, give the model a shell, its own memory and a meter, and let it decide everything else. across five domains it outscores the first-party harness of each frontier model in all 11 settings, by 5.1 points on average at 45% lower cost. with lower-tier models the first-party harnesses win again. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener noreferrer">Freehand: The Bitter Lesson Comes to Agent Harnesses</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Microsoft Research · Paper<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum">Freehand is a harness built on one rule, give the model a shell, its own memory and a meter, and let it decide everything else. Across five domains <mark class="hl">it outscores the first-party harness of each frontier model in all 11 settings, by 5.1 points on average at 45% lower cost</mark>. With lower-tier models the first-party harnesses win again.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-01">1 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="skills" data-text="how uber evals 1 million agent skill invocations a month uber engineering skills uber&#39;s shared skills marketplace grew from one skill to more than 5,000 in a year, with over a million invocations in a month. the post covers how skills are distributed from one git repository in three tiers, measured with telemetry, tested with evals and ablation, and made cheaper by moving fixed steps into code. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener noreferrer">How Uber Evals 1 Million Agent Skill Invocations a Month</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Uber Engineering · Article<span class="tags"> · Skills</span></span></p>
+    <p class="lr-sum">Uber’s shared skills marketplace <mark class="hl">grew from one skill to more than 5,000 in a year, with over a million invocations in a month</mark>. The post covers how skills are distributed from one Git repository in three tiers, measured with telemetry, tested with evals and ablation, and made cheaper by moving fixed steps into code.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-23">23 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="knowledge skills" data-text="how to build a knowledge factory langchain knowledge skills harrison chase argues that the missing piece for agents inside a company is knowledge, meaning how the company works, what its terms mean and where its data lives. a knowledge factory is the system that collects, curates and maintains it, with working agents flagging gaps and a curator agent fixing them in the background. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/knowledge-factory" target="_blank" rel="noopener noreferrer">How to build a knowledge factory</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>LangChain · Article<span class="tags"> · Knowledge, Skills</span></span></p>
+    <p class="lr-sum">Harrison Chase argues that the missing piece for agents inside a company is knowledge, meaning how the company works, what its terms mean and where its data lives. A knowledge factory is the system that collects, curates and maintains it, with <mark class="hl">working agents flagging gaps and a curator agent fixing them in the background</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-21">21 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="memory" data-text="the components of agent memory anthropic memory anthropic sets out how it thinks about memory for claude. the agent writes notes as it works, then reviews its own logs offline, a step called dreaming, to correct mistakes and reorganise what it knows. tests on a continual-learning benchmark and on pokémon red show stronger models keeping far fewer, better notes. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">The components of agent memory</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">Anthropic sets out how it thinks about memory for Claude. The agent writes notes as it works, then reviews its own logs offline, a step called dreaming, to correct mistakes and reorganise what it knows. Tests on a continual-learning benchmark and on Pokémon Red show <mark class="hl">stronger models keeping far fewer, better notes</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-06">6 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="memory" data-text="memcurrent: designing persistent memory for production agents databricks memory memcurrent keeps two kinds of memory, an append-only log of session traces and a set of distilled learnings stored as files with an index, and consolidates them with an offline &quot;dreaming&quot; pipeline. on databricks&#39; internal benchmark it triples the agent&#39;s pass rate over no memory while using 31% fewer tokens and running 26% faster. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents" target="_blank" rel="noopener noreferrer">MemCurrent: Designing Persistent Memory for Production Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Databricks · Article<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">MemCurrent keeps two kinds of memory, an append-only log of session traces and a set of distilled learnings stored as files with an index, and consolidates them with an offline “dreaming” pipeline. On Databricks’ internal benchmark <mark class="hl">it triples the agent’s pass rate over no memory while using 31% fewer tokens</mark> and running 26% faster.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-20">20 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="memory" data-text="learning while you sleep: beyond memory to dreaming, with lamis mukta (anthropic) ai native devcon memory lamis mukta of anthropic&#39;s applied ai team traces a year of context engineering, from instruction files to memory tools to skills, and lands on memory as a plain file system the agent searches. she covers what it takes in production (versioning, concurrency, permissions, portability) and introduces dreaming, a separate offline process that reviews transcripts across sessions and proposes changes to memory. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=tTcxVv8HHNw" target="_blank" rel="noopener noreferrer">Learning while you sleep: Beyond memory to dreaming, with Lamis Mukta (Anthropic)</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>AI Native DevCon · Video · 32 min<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">Lamis Mukta of Anthropic’s applied AI team traces a year of context engineering, from instruction files to memory tools to skills, and <mark class="hl">lands on memory as a plain file system the agent searches</mark>. She covers what it takes in production (versioning, concurrency, permissions, portability) and introduces dreaming, a separate offline process that reviews transcripts across sessions and proposes changes to memory.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-06-22">22 Jun 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="paper" data-take="0" data-tags="context-engineering" data-text="from prompt engineering to context engineering: a practical guide for contemporary ai tools arxiv context engineering a practitioner guide that defines context engineering as the design, assembly, maintenance and governance of everything available to an ai system at the moment it acts. it introduces a seven-layer context stack, a 5c lifecycle (capture, curate, compose, compress, carry over) and an l0–l6 maturity ladder, plus seven context failure modes. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2612.12444" target="_blank" rel="noopener noreferrer">From Prompt Engineering to Context Engineering: A Practical Guide for Contemporary AI Tools</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Context engineering</span></span></p>
+    <p class="lr-sum">A practitioner guide that defines context engineering as <mark class="hl">the design, assembly, maintenance and governance of everything available to an AI system at the moment it acts</mark>. It introduces a seven-layer CONTEXT stack, a 5C lifecycle (Capture, Curate, Compose, Compress, Carry over) and an L0–L6 maturity ladder, plus seven context failure modes.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-09">9 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="video" data-take="0" data-tags="software-factories" data-text="software factories vs agent teams: the truth is in the middle, with zach lloyd (warp) insecure agents podcast software factories warp&#39;s founder argues that factories and agent teams are both metaphors, and that the right design sits in between: a code-defined workflow with guardrails where a single stage can fan out to many agents. he makes the case for factories as code that engineers can branch, test and merge. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=LZj8jwWyW7Q" target="_blank" rel="noopener noreferrer">Software Factories vs Agent Teams: The Truth Is in the Middle, with Zach Lloyd (Warp)</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Insecure Agents podcast · Video · 40 min<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">Warp’s founder argues that factories and agent teams are both metaphors, and that the right design sits in between: <mark class="hl">a code-defined workflow with guardrails where a single stage can fan out to many agents</mark>. He makes the case for factories as code that engineers can branch, test and merge.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-08">8 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="software-factories" data-text="what&#39;s a &quot;software factory&quot; anyway? the pragmatic engineer software factories traces how the software factory label evolved across 2026, from early ralph loops to production systems at openai, ramp, stripe and uber. the author concludes that today&#39;s software factories are better understood as improved developer tooling than fully autonomous systems, noting historical cases where standard practices outperformed automation alone. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory" target="_blank" rel="noopener noreferrer">What’s a “software factory” anyway?</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>The Pragmatic Engineer · Article<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">Traces how the software factory label evolved across 2026, from early Ralph loops to production systems at OpenAI, Ramp, Stripe and Uber. The author concludes that <mark class="hl">today’s software factories are better understood as improved developer tooling than fully autonomous systems</mark>, noting historical cases where standard practices outperformed automation alone.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-08">8 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="agent-databases" data-text="plasmod: an agent-native database for event-derived memory, state, and evidence arxiv agent databases plasmod treats an agent&#39;s evolving execution context as persistent database state, recording runtime activity as causally linked events and materialising typed, versioned memories, agent states and artifacts with explicit relations. retrieval candidates are hydrated from canonical objects, with evidence including version, relation, provenance and policy context. the evaluation reports competitive retrieval, efficient ingestion and accurate dynamic state access. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2612.07772" target="_blank" rel="noopener noreferrer">Plasmod: An Agent-Native Database for Event-Derived Memory, State, and Evidence</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Agent databases</span></span></p>
+    <p class="lr-sum"><mark class="hl">Plasmod treats an agent’s evolving execution context as persistent database state</mark>, recording runtime activity as causally linked events and materialising typed, versioned memories, agent states and artifacts with explicit relations. Retrieval candidates are hydrated from canonical objects, with evidence including version, relation, provenance and policy context. The evaluation reports competitive retrieval, efficient ingestion and accurate dynamic state access.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-04">4 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="strata: spatiotemporal alignment of agentic memory for long-horizon preference tracking microsoft research memory the authors argue that long-term memory should be framed as state inference (what is the value of an attribute at a given time) rather than retrieval. strata stores preferences as evolutionary chains in a traversable graph that the agent navigates with tool calls. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.microsoft.com/en-us/research/publication/strata-spatiotemporal-alignment-of-agentic-memory-for-long-horizon-preference-tracking/" target="_blank" rel="noopener noreferrer">STRATA: Spatiotemporal Alignment of Agentic Memory for Long-Horizon Preference Tracking</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Microsoft Research · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">The authors argue that <mark class="hl">long-term memory should be framed as state inference (what is the value of an attribute at a given time) rather than retrieval</mark>. STRATA stores preferences as evolutionary chains in a traversable graph that the agent navigates with tool calls.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-01">1 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="paper" data-take="0" data-tags="semantics" data-text="towards trustworthy ai agents through ontologies, knowledge graphs and agent memory management olympia ai data infrastructure summit semantics &amp; ontologies researchers in knowledge representation, agents and data management argue that agent memory is a decision problem over information, not just storage. ontologies and knowledge graphs are positioned as a reliability and structure layer inside hybrid memory architectures, not a complete memory solution. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/html/2611.41223" target="_blank" rel="noopener noreferrer">Towards Trustworthy AI Agents through Ontologies, Knowledge Graphs and Agent Memory Management</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Olympia AI Data Infrastructure Summit · Paper<span class="tags"> · Semantics &amp; ontologies</span></span></p>
+    <p class="lr-sum">Researchers in knowledge representation, agents and data management argue that <mark class="hl">agent memory is a decision problem over information, not just storage</mark>. Ontologies and knowledge graphs are positioned as a reliability and structure layer inside hybrid memory architectures, not a complete memory solution.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-30">30 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="a survey of agent memory in the second half: towards self-evolving and long-horizon agents arxiv memory a survey of 218 papers that takes a systems view of agent memory as an integrated hierarchy, from selection and retention to consolidation and skill formation, including multi-agent memory routing and isolation. it argues that memory management itself is becoming a trainable, self-evolving capability rather than passive storage. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/html/2602.06052" target="_blank" rel="noopener noreferrer">A Survey of Agent Memory in the Second Half: Towards Self-Evolving and Long-Horizon Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">A survey of 218 papers that takes a systems view of agent memory as an integrated hierarchy, from selection and retention to consolidation and skill formation, including multi-agent memory routing and isolation. It argues that <mark class="hl">memory management itself is becoming a trainable, self-evolving capability</mark> rather than passive storage.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-09">9 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="video" data-take="0" data-tags="software-factories governance" data-text="inside the governed agentic software factory at enterprise scale aws events (cloudbees) software factories governance examines how regulated engineering organisations govern agent-generated changes so every release stays visible, auditable and accountable. citing a survey of over 200 global 2000 engineering leaders where 92% felt confident in ai-generated code yet 81% saw more production issues, it argues the bottleneck has shifted from generating code to governing what reaches production. sponsored talk. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=zHFjxGLFeBQ" target="_blank" rel="noopener noreferrer">Inside the Governed Agentic Software Factory at Enterprise Scale</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>AWS Events (CloudBees) · Video · 19 min<span class="tags"> · Software factories, Governance</span></span></p>
+    <p class="lr-sum">Examines how regulated engineering organisations govern agent-generated changes so every release stays visible, auditable and accountable. Citing a survey of over 200 Global 2000 engineering leaders where 92% felt confident in AI-generated code yet 81% saw more production issues, it argues <mark class="hl">the bottleneck has shifted from generating code to governing what reaches production</mark>. Sponsored talk.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-09">9 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="software-factories use-cases" data-text="making the internet faster: shopify&#39;s 90-day storefront renderer rewrite in rust shopify engineering software factories use cases a fleet of agents rewrote shopify&#39;s storefront renderer from ruby to rust in 12 weeks, merging nearly 20,000 pull requests and validating against more than 50 million mirrored requests. the new renderer served roughly 350 billion requests over the black friday period with zero incidents and a 48% lower median response time. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://shopify.engineering/rust" target="_blank" rel="noopener noreferrer">Making the internet faster: Shopify’s 90-day Storefront Renderer rewrite in Rust</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Shopify Engineering · Article<span class="tags"> · Software factories, Use cases</span></span></p>
+    <p class="lr-sum">A fleet of agents rewrote Shopify’s storefront renderer from Ruby to Rust in 12 weeks, merging nearly 20,000 pull requests and validating against more than 50 million mirrored requests. The new renderer <mark class="hl">served roughly 350 billion requests over the Black Friday period with zero incidents and a 48% lower median response time</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-08">8 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="use-cases governance" data-text="how cogent security is building the first ai-native cyber defense factory with langsmith langchain use cases governance background security agents producing over 50,000 traces and 1.1 million model calls in a week, guarded by an hourly production grader for hallucination, groundedness, tool handling and security. automated trace analysis surfaced three production issues in its first week. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith" target="_blank" rel="noopener noreferrer">How Cogent Security Is Building the First AI-Native Cyber Defense Factory with LangSmith</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>LangChain · Article<span class="tags"> · Use cases, Governance</span></span></p>
+    <p class="lr-sum">Background security agents producing <mark class="hl">over 50,000 traces and 1.1 million model calls in a week, guarded by an hourly production grader</mark> for hallucination, groundedness, tool handling and security. Automated trace analysis surfaced three production issues in its first week.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-08">8 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="memory" data-text="is trajectory search all you need for agent memory? letta memory on letta&#39;s frontiermemory evaluation, agents using memory consolidated offline (dreamed) beat plain search over past sessions, with a 91.1% pass rate against 66.7% for one model, at lower cost per task. it also warns that weaker models can produce bad dreams. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.letta.com/blog/is-search-all-you-need/" target="_blank" rel="noopener noreferrer">Is trajectory search all you need for agent memory?</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Letta · Article<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">On Letta’s FrontierMemory evaluation, <mark class="hl">agents using memory consolidated offline (dreamed) beat plain search over past sessions, with a 91.1% pass rate against 66.7%</mark> for one model, at lower cost per task. It also warns that weaker models can produce bad dreams.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-04">4 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="guide" data-take="0" data-tags="context-engineering" data-text="context engineering in agents langchain context engineering langchain&#39;s guide argues that agents fail more often because the wrong context reaches the model than because the model is too weak. it divides context into model, tool and life-cycle layers, showing how middleware supplies information and tools in the right format at each step. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://docs.langchain.com/oss/python/langchain/context-engineering" target="_blank" rel="noopener noreferrer">Context engineering in agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>LangChain · Guide<span class="tags"> · Context engineering</span></span></p>
+    <p class="lr-sum">LangChain’s guide argues that <mark class="hl">agents fail more often because the wrong context reaches the model than because the model is too weak</mark>. It divides context into model, tool and life-cycle layers, showing how middleware supplies information and tools in the right format at each step.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-04">4 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="semantics" data-text="beyond the semantic model: composable metrics for ai agents databricks semantics &amp; ontologies query-time joins and relationship constraints let agents and bi tools combine separately governed metric views without one monolithic semantic model. a worked example shows how a measure function avoids the double counting that an ordinary sum produces across one-to-many joins. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents" target="_blank" rel="noopener noreferrer">Beyond the semantic model: composable metrics for AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Databricks · Article<span class="tags"> · Semantics &amp; ontologies</span></span></p>
+    <p class="lr-sum">Query-time joins and relationship constraints let agents and BI tools combine separately governed metric views without one monolithic semantic model. A worked example shows how <mark class="hl">a measure function avoids the double counting that an ordinary sum produces across one-to-many joins</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-03">3 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="evals" data-text="fine-tuning an open model on our docs agent&#39;s traces langchain evals langchain fine-tuned an open model on production traces from its docs agent, lifting its held-out benchmark score from 0.679 to 0.735 at 83% lower cost than the frontier model it was compared with. in production it had the best groundedness of three models, though it answered about twice as slowly. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces" target="_blank" rel="noopener noreferrer">Fine-tuning an open model on our docs agent’s traces</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>LangChain · Article<span class="tags"> · Evals</span></span></p>
+    <p class="lr-sum">LangChain fine-tuned an open model on production traces from its docs agent, <mark class="hl">lifting its held-out benchmark score from 0.679 to 0.735 at 83% lower cost</mark> than the frontier model it was compared with. In production it had the best groundedness of three models, though it answered about twice as slowly.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-02">2 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="guide" data-take="0" data-tags="software-factories" data-text="software factories on vercel vercel software factories a five-stage software factory model (intake, investigation, implementation, review and human decision) where each stage hands the next a verified artefact rather than a summary. it recommends tying human approval to the exact reviewed commit so later edits require another review, and judging the actual diff against acceptance criteria. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://vercel.com/docs/agent-resources/software-factory" target="_blank" rel="noopener noreferrer">Software Factories on Vercel</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Vercel · Guide<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">A five-stage software factory model (intake, investigation, implementation, review and human decision) where each stage hands the next a verified artefact rather than a summary. It recommends <mark class="hl">tying human approval to the exact reviewed commit so later edits require another review</mark>, and judging the actual diff against acceptance criteria.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-27">27 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="video" data-take="0" data-tags="software-factories use-cases" data-text="how anthropic builds software in 2026, with katelyn lesse the pragmatic engineer software factories use cases anthropic&#39;s platform engineering lead on moving a high-traffic api from a single-region python monolith to multi-region, multi-cloud rust in five months, with engineers using agents both to learn the language and to carry out the migration. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo" target="_blank" rel="noopener noreferrer">How Anthropic builds software in 2026, with Katelyn Lesse</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>The Pragmatic Engineer · Video · 111 min<span class="tags"> · Software factories, Use cases</span></span></p>
+    <p class="lr-sum">Anthropic’s platform engineering lead on <mark class="hl">moving a high-traffic API from a single-region Python monolith to multi-region, multi-cloud Rust in five months</mark>, with engineers using agents both to learn the language and to carry out the migration.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-25">25 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="harnesses memory" data-text="lessons from building agents on the claude platform anthropic harnesses memory anthropic&#39;s managed agents team explains that it built the same agent infrastructure three times internally before turning it into a product. its main lesson is that useful agent primitives such as sandboxes, file systems and skills emerge as models get smarter. the talk also covers separating the harness from the execution environment and how dreaming consolidates memory between sessions. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=8Aoq6mJeAXI" target="_blank" rel="noopener noreferrer">Lessons from building agents on the Claude Platform</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic · Video · 16 min<span class="tags"> · Harnesses, Memory</span></span></p>
+    <p class="lr-sum">Anthropic’s Managed Agents team explains that it built the same agent infrastructure three times internally before turning it into a product. Its main lesson is that <mark class="hl">useful agent primitives such as sandboxes, file systems and skills emerge as models get smarter</mark>. The talk also covers separating the harness from the execution environment and how dreaming consolidates memory between sessions.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-24">24 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="agent-databases" data-text="database for ai agents: 5 evaluation criteria databricks agent databases a vendor-authored checklist of five criteria for databases serving agents: branch-per-agent isolation, scale-to-zero compute, hybrid search in one query, acid under concurrency and unified access without etl lag. its customer example is superhuman, which cut a data integration timeline from nearly three months to about two weeks. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/database-for-ai-agents" target="_blank" rel="noopener noreferrer">Database for AI Agents: 5 Evaluation Criteria</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Databricks · Article<span class="tags"> · Agent databases</span></span></p>
+    <p class="lr-sum">A vendor-authored checklist of five criteria for databases serving agents: <mark class="hl">branch-per-agent isolation, scale-to-zero compute, hybrid search in one query, ACID under concurrency and unified access without ETL lag</mark>. Its customer example is Superhuman, which cut a data integration timeline from nearly three months to about two weeks.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-24">24 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="software-factories use-cases" data-text="how openai&#39;s performance factory keeps chatgpt fast openai software factories use cases a four-part system (task service, dispatch loop, cloud agent execution, event subscriptions) that investigates latency regressions from detection through proposed fix and verification. in just over three months it ran more than 1,700 investigations and root-caused over 600 cases, with 70% of 100 audited suggestions graded accurate. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/" target="_blank" rel="noopener noreferrer">How OpenAI’s Performance Factory keeps ChatGPT fast</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>OpenAI · Article<span class="tags"> · Software factories, Use cases</span></span></p>
+    <p class="lr-sum">A four-part system (task service, dispatch loop, cloud agent execution, event subscriptions) that investigates latency regressions from detection through proposed fix and verification. In just over three months it <mark class="hl">ran more than 1,700 investigations and root-caused over 600 cases, with 70% of 100 audited suggestions graded accurate</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-19">19 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="release" data-take="0" data-tags="memory agent-databases" data-text="introducing amazon opensearch memory: persistent memory for ai agents aws memory agent databases a serverless store that records conversation events, derives and consolidates memories, and retrieves context across sessions. on a 500-question longmemeval-s run it scored 93.0% using about 13,500 context tokens per question, against 95.2% with full history at about 167,000 tokens. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://aws.amazon.com/blogs/big-data/introducing-amazon-opensearch-memory-persistent-memory-for-ai-agents/" target="_blank" rel="noopener noreferrer">Introducing Amazon OpenSearch Memory: Persistent memory for AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>AWS · Release<span class="tags"> · Memory, Agent databases</span></span></p>
+    <p class="lr-sum">A serverless store that records conversation events, derives and consolidates memories, and retrieves context across sessions. On a 500-question LongMemEval-S run <mark class="hl">it scored 93.0% using about 13,500 context tokens per question, against 95.2% with full history at about 167,000 tokens</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-18">18 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="use-cases software-factories" data-text="how meta uses ai agents to scale ml innovations across ads ranking models meta engineering use cases software factories discovery, generalisation and adoption agents coordinate hundreds of concurrent machine-learning jobs across ads ranking models and have handled over 60% of technique propagation since march 2026. early results show three times the engineering productivity and a median four-fold cut in training compute on selected pairs. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/" target="_blank" rel="noopener noreferrer">How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Meta Engineering · Article<span class="tags"> · Use cases, Software factories</span></span></p>
+    <p class="lr-sum">Discovery, generalisation and adoption agents coordinate hundreds of concurrent machine-learning jobs across ads ranking models and have handled over 60% of technique propagation since March 2026. Early results show <mark class="hl">three times the engineering productivity and a median four-fold cut in training compute on selected pairs</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-18">18 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="harnesses persistence" data-text="harness-as-a-service: building with the agents api openai devday harnesses persistent agents openai explains why it now offers the codex harness as a managed service through the agents api. teams told openai that knowing the tools, data and environment an agent needs does not mean wanting to run the harness. developers define tools, data, instructions and environment, while openai runs and keeps improving the harness, including durable state for long-running tasks. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=b7l_Dhe1h8M" target="_blank" rel="noopener noreferrer">Harness-as-a-Service: Building with the Agents API</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>OpenAI DevDay · Video · 20 min<span class="tags"> · Harnesses, Persistent agents</span></span></p>
+    <p class="lr-sum">OpenAI explains why it now offers the Codex harness as a managed service through the Agents API. Teams told OpenAI that <mark class="hl">knowing the tools, data and environment an agent needs does not mean wanting to run the harness</mark>. Developers define tools, data, instructions and environment, while OpenAI runs and keeps improving the harness, including durable state for long-running tasks.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-11">11 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="video" data-take="0" data-tags="software-factories" data-text="what will you build with coding agents that don&#39;t quit? openai devday software factories coding agents can carry recurring work for long periods when given a clear outcome, ways to check their work, persistent context and remote environments. the example is a ci agent that ran for six weeks, opened more than 100 pull requests a week and merged more than 213 fixes. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=U1IVZy9FhVQ" target="_blank" rel="noopener noreferrer">What Will You Build With Coding Agents That Don’t Quit?</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>OpenAI DevDay · Video · 27 min<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">Coding agents can carry recurring work for long periods when given a clear outcome, ways to check their work, persistent context and remote environments. The example is <mark class="hl">a CI agent that ran for six weeks, opened more than 100 pull requests a week and merged more than 213 fixes</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-11">11 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses evals" data-text="agent distraction google harnesses evals from traces covering hundreds of millions of agent steps, google found that stale todo and fixme references pull coding agents into unprompted detours that cost 70% more steps and 77% more tokens. cleanup agents then removed thousands of stale references with over 95% reviewer acceptance. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://developers.googleblog.com/agent-distraction/" target="_blank" rel="noopener noreferrer">Agent Distraction</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Google · Article<span class="tags"> · Harnesses, Evals</span></span></p>
+    <p class="lr-sum">From traces covering hundreds of millions of agent steps, Google found that <mark class="hl">stale TODO and FIXME references pull coding agents into unprompted detours that cost 70% more steps and 77% more tokens</mark>. Cleanup agents then removed thousands of stale references with over 95% reviewer acceptance.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-06">6 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="context-engineering skills" data-text="four layers of context engineering for production ai agents aws context engineering skills a four-layer context architecture shown in working code: multi-agent isolation, explicit output token budgets, externalising to files, and independent validation. loading skills on demand trims the startup prompt by 97%, and a combined write-and-execute tool cuts script tokens by about 95%. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/" target="_blank" rel="noopener noreferrer">Four layers of context engineering for production AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>AWS · Article<span class="tags"> · Context engineering, Skills</span></span></p>
+    <p class="lr-sum">A four-layer context architecture shown in working code: multi-agent isolation, explicit output token budgets, externalising to files, and independent validation. <mark class="hl">Loading skills on demand trims the startup prompt by 97%, and a combined write-and-execute tool cuts script tokens by about 95%</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-04">4 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="paper" data-take="0" data-tags="context-engineering knowledge" data-text="toward an evidence-based template for agent instruction files arxiv context engineering knowledge an empirical study of 3,387 instruction files from 1,000 github repositories across four formats. 42.2% of the more popular repositories keep several formats, 16.1% of 386 matching sections examined give divergent guidance, and 40.4% of files have a single recorded change. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2611.02383" target="_blank" rel="noopener noreferrer">Toward an Evidence-Based Template for Agent Instruction Files</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Context engineering, Knowledge</span></span></p>
+    <p class="lr-sum">An empirical study of 3,387 instruction files from 1,000 GitHub repositories across four formats. 42.2% of the more popular repositories keep several formats, <mark class="hl">16.1% of 386 matching sections examined give divergent guidance, and 40.4% of files have a single recorded change</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-02">2 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="skills context-engineering" data-text="behind the scenes, two months later: how we ship google agent skills like products google cloud skills context engineering how google maintains a repository of more than 170 skills with versioning, automated linting, evaluation-freshness gates, ai review and mandatory human approval. skill files are capped under 500 lines and references are kept flat, because evaluations showed agents often stop before following a second level of links. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://cloud.google.com/blog/topics/developers-practitioners/behind-the-scenes-two-months-later-how-we-ship-google-agent-skills-like-products" target="_blank" rel="noopener noreferrer">Behind the scenes, two months later: How we ship Google Agent Skills like products</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Google Cloud · Article<span class="tags"> · Skills, Context engineering</span></span></p>
+    <p class="lr-sum">How Google maintains a repository of more than 170 skills with versioning, automated linting, evaluation-freshness gates, AI review and mandatory human approval. Skill files are capped under 500 lines and <mark class="hl">references are kept flat, because evaluations showed agents often stop before following a second level of links</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-28">28 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="guide" data-take="0" data-tags="semantics" data-text="semantic layer for agentic ai using ontology, symbolic reasoning, and virtual knowledge graph aws prescriptive guidance semantics &amp; ontologies a reference architecture for an ontology-driven semantic layer exposed to agents over mcp and a2a. it uses ontology-based data access to virtualise existing data sources without upfront migration, materialising only what needs reasoning or cross-domain integration. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/semantic-layer-agentic-ai-ontology-reasoning-virtual-knowledge-graph/" target="_blank" rel="noopener noreferrer">Semantic Layer for Agentic AI using Ontology, Symbolic Reasoning, and Virtual Knowledge Graph</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>AWS Prescriptive Guidance · Guide<span class="tags"> · Semantics &amp; ontologies</span></span></p>
+    <p class="lr-sum">A reference architecture for an ontology-driven semantic layer exposed to agents over MCP and A2A. It uses ontology-based data access to <mark class="hl">virtualise existing data sources without upfront migration, materialising only what needs reasoning or cross-domain integration</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-27">27 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="video" data-take="0" data-tags="software-factories" data-text="building your own software factory prisma builder&#39;s day software factories prisma&#39;s co-founder explains the architecture behind waking up to around 50 merged pull requests a day. he argues that long-running agent work needs declarative, executable missions with explicit steps, dependencies, gates and human approvals so progress stays inspectable instead of hidden in opaque agent sessions. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=Glcgs8mY32o" target="_blank" rel="noopener noreferrer">Building Your Own Software Factory</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Prisma Builder’s Day · Video · 19 min<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">Prisma’s co-founder explains the architecture behind waking up to around 50 merged pull requests a day. He argues that <mark class="hl">long-running agent work needs declarative, executable missions with explicit steps, dependencies, gates and human approvals</mark> so progress stays inspectable instead of hidden in opaque agent sessions.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-26">26 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="guide" data-take="0" data-tags="context-engineering knowledge" data-text="context engineering starts with retrieval langchain context engineering knowledge how a harness retrieves information without flooding the context window: targeted file search with paginated reads, automatic offloading of large tool outputs to files, and sub-agents that summarise them for the main agent. the pattern is retrieve, offload, delegate. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/context-engineering-starts-with-retrieval" target="_blank" rel="noopener noreferrer">Context Engineering Starts with Retrieval</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>LangChain · Guide<span class="tags"> · Context engineering, Knowledge</span></span></p>
+    <p class="lr-sum">How a harness retrieves information without flooding the context window: targeted file search with paginated reads, <mark class="hl">automatic offloading of large tool outputs to files, and sub-agents that summarise them for the main agent</mark>. The pattern is retrieve, offload, delegate.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-23">23 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="knowledge semantics" data-text="knowledge catalog: self-learning context enrichment for ai agents google cloud knowledge semantics &amp; ontologies a catalogue that mines agent and user interaction traces to propose missing business definitions, joins and golden queries, with citations, confidence thresholds, steward review and versioned rollback. internal benchmarks report nearly four times greater agent accuracy and up to 75% fewer tokens. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://cloud.google.com/blog/products/data-analytics/knowledge-catalog-self-learning-context-enrichment-for-ai-agents" target="_blank" rel="noopener noreferrer">Knowledge Catalog: self-learning context enrichment for AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Google Cloud · Article<span class="tags"> · Knowledge, Semantics &amp; ontologies</span></span></p>
+    <p class="lr-sum">A catalogue that mines agent and user interaction traces to propose missing business definitions, joins and golden queries, with citations, confidence thresholds, steward review and versioned rollback. <mark class="hl">Internal benchmarks report nearly four times greater agent accuracy and up to 75% fewer tokens</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-22">22 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="release" data-take="0" data-tags="enterprise-architecture governance" data-text="introducing agent compute engine and expanding agent governance google cloud enterprise architecture governance hardware-isolated micro virtual machines with fast checkpoint and restore for running large agent fleets, benchmarked at 200,000 agents with sub-500 ms suspend and resume. alongside it, a governance plane with agent identities, a central agent registry, a gateway and standard telemetry. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://cloud.google.com/blog/topics/ai-infrastructure/introducing-agent-compute-engine-and-expanded-agent-governance" target="_blank" rel="noopener noreferrer">Introducing Agent Compute Engine and expanding agent governance</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Google Cloud · Release<span class="tags"> · Enterprise architecture, Governance</span></span></p>
+    <p class="lr-sum">Hardware-isolated micro virtual machines with fast checkpoint and restore for running large agent fleets, <mark class="hl">benchmarked at 200,000 agents with sub-500 ms suspend and resume</mark>. Alongside it, a governance plane with agent identities, a central agent registry, a gateway and standard telemetry.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-22">22 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="release" data-take="0" data-tags="skills" data-text="donating agent skills to the agentic ai foundation anthropic skills anthropic hands the agent skills standard to the agentic ai foundation under the linux foundation. it reports that more than 70 agent platforms have adopted the format since it was published in december 2025. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Donating Agent Skills to the Agentic AI Foundation</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Anthropic · Release<span class="tags"> · Skills</span></span></p>
+    <p class="lr-sum">Anthropic hands the Agent Skills standard to the Agentic AI Foundation under the Linux Foundation. It reports that <mark class="hl">more than 70 agent platforms have adopted the format since it was published in December 2025</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-22">22 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="release" data-take="0" data-tags="memory agent-databases" data-text="introducing agent memory on databricks databricks memory agent databases a memory service backed by a transactional database, combining managed sessions, searchable long-term memory and background memory pipelines built on the memcurrent research. internal benchmarks show roughly three times as many tasks passed with 31% fewer tokens. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/introducing-agent-memory-databricks" target="_blank" rel="noopener noreferrer">Introducing Agent Memory on Databricks</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Databricks · Release<span class="tags"> · Memory, Agent databases</span></span></p>
+    <p class="lr-sum">A memory service backed by a transactional database, combining managed sessions, searchable long-term memory and background memory pipelines built on the MemCurrent research. Internal benchmarks show <mark class="hl">roughly three times as many tasks passed with 31% fewer tokens</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-20">20 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="software-factories enterprise-architecture" data-text="redesigning source control at anthropic anthropic software factories enterprise architecture as agent-accelerated development pushed merged changes from roughly 2,500 a day in may 2026 to over 30,000 a day in september, a small team built an in-house version control system and review tool and moved off git in five months. the new system cut infrastructure cpu and memory use by 200 times. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/redesigning-source-control" target="_blank" rel="noopener noreferrer">Redesigning source control at Anthropic</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Software factories, Enterprise architecture</span></span></p>
+    <p class="lr-sum">As agent-accelerated development pushed merged changes from roughly 2,500 a day in May 2026 to over 30,000 a day in September, a small team built an in-house version control system and review tool and moved off Git in five months. <mark class="hl">The new system cut infrastructure CPU and memory use by 200 times</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-13">13 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="harnesses persistence" data-text="decoupling the brain from the hands: claude managed agents (part 1 of 4) anthropic at ai engineer harnesses persistent agents why anthropic split an architecture that kept the session, harness and sandbox in one container into three replaceable parts: an append-only session log, a brain (harness and model) and hands (sandboxes and tools). credentials stay out of sandboxes through an egress proxy, and time to first token dropped by about 90%. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=Uv0nAf_7tyU" target="_blank" rel="noopener noreferrer">Decoupling the Brain from the Hands: Claude Managed Agents (Part 1 of 4)</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic at AI Engineer · Video · 18 min<span class="tags"> · Harnesses, Persistent agents</span></span></p>
+    <p class="lr-sum">Why Anthropic <mark class="hl">split an architecture that kept the session, harness and sandbox in one container into three replaceable parts</mark>: an append-only session log, a brain (harness and model) and hands (sandboxes and tools). Credentials stay out of sandboxes through an egress proxy, and time to first token dropped by about 90%.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-12">12 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="harnesses" data-text="building on the codex harness openai at ai engineer harnesses dominik kundel shows how the open-source codex app server protocol lets developers build their own clients on the codex harness. his advice: ship a bundled harness version, defer extra tools, and add developer instructions rather than replacing the base prompt. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=9WiBJRO84yY" target="_blank" rel="noopener noreferrer">Building on the Codex Harness</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>OpenAI at AI Engineer · Video · 18 min<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum">Dominik Kundel shows how the open-source Codex App Server protocol lets developers build their own clients on the Codex harness. His advice: <mark class="hl">ship a bundled harness version, defer extra tools, and add developer instructions rather than replacing the base prompt</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-09">9 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="video" data-take="0" data-tags="context-engineering" data-text="why bigger context windows won&#39;t save your agent aws at ai engineer context engineering elizabeth fuentes leone argues that expanding an agent&#39;s context window does not prevent failures from large tool outputs, because models retain the start and end of long contexts while losing the middle. she demonstrates four mitigations in code, including keeping bulky data outside the window with memory pointers and capping tool loops. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=DrfyORO8RqA" target="_blank" rel="noopener noreferrer">Why Bigger Context Windows Won’t Save Your Agent</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>AWS at AI Engineer · Video · 16 min<span class="tags"> · Context engineering</span></span></p>
+    <p class="lr-sum">Elizabeth Fuentes Leone argues that expanding an agent’s context window does not prevent failures from large tool outputs, because <mark class="hl">models retain the start and end of long contexts while losing the middle</mark>. She demonstrates four mitigations in code, including keeping bulky data outside the window with memory pointers and capping tool loops.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-08">8 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="skills context-engineering" data-text="revamping skills in deep agents langchain skills context engineering three changes to how skills load in a harness: tools bound to a skill, skills pinned at runtime, and live reloading during long threads, illustrated with an agent carrying more than 50 skills. binding tools this way avoids invalidating the cached prompt prefix. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/revamping-skills-in-deep-agents" target="_blank" rel="noopener noreferrer">Revamping Skills in Deep Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>LangChain · Article<span class="tags"> · Skills, Context engineering</span></span></p>
+    <p class="lr-sum">Three changes to how skills load in a harness: tools bound to a skill, skills pinned at runtime, and live reloading during long threads, illustrated with an agent carrying more than 50 skills. <mark class="hl">Binding tools this way avoids invalidating the cached prompt prefix</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-07">7 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="video" data-take="0" data-tags="software-factories" data-text="the software factory: from bug report to production code ai engineer (factory) software factories recommends starting with a narrow workflow such as incident triage alongside eight pillars of agent readiness. it argues that teams should measure delivery outcomes rather than token spend, tracking signal-to-production time, human interventions, median time to repair, code shelf life and cost per pull request. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=exiwa9QbQXI" target="_blank" rel="noopener noreferrer">The Software Factory: From Bug Report to Production Code</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>AI Engineer (Factory) · Video · 19 min<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">Recommends starting with a narrow workflow such as incident triage alongside eight pillars of agent readiness. It argues that <mark class="hl">teams should measure delivery outcomes rather than token spend</mark>, tracking signal-to-production time, human interventions, median time to repair, code shelf life and cost per pull request.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-07">7 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="video" data-take="0" data-tags="software-factories" data-text="harness engineering: how to build a software factory ai engineer (tessl) software factories defines a software factory by autonomy, automation and quality across three layers: a control plane, an agent-ready stack and improvement loops. the speaker argues the ultimate payoff is higher code quality rather than raw speed, because extra capacity lets teams invest in stronger tests and architectural refactors. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=X6l4lpA0_NY" target="_blank" rel="noopener noreferrer">Harness Engineering: How to Build a Software Factory</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>AI Engineer (Tessl) · Video · 21 min<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">Defines a software factory by autonomy, automation and quality across three layers: a control plane, an agent-ready stack and improvement loops. The speaker argues <mark class="hl">the ultimate payoff is higher code quality rather than raw speed</mark>, because extra capacity lets teams invest in stronger tests and architectural refactors.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-06">6 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="memory" data-text="context engineering for llm apps: what worked, what didn&#39;t infoq memory a candid build log: a bigger context window didn&#39;t help; memory layers, reranking, summarisation and semantic caching did. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=efxFeiz2Zk4" target="_blank" rel="noopener noreferrer">Context Engineering for LLM Apps: What Worked, What Didn’t</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>InfoQ · Video · 48 min<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">A candid build log: <mark class="hl">a bigger context window didn’t help; memory layers, reranking, summarisation and semantic caching did</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-05">5 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses" data-text="improved token efficiency for longer agent runs cursor harnesses harness changes that cut token costs by 7% with no loss in agent quality, including trimming the system prompt by about 66% and static tool-description tokens by 60%. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://cursor.com/blog/improved-token-efficiency" target="_blank" rel="noopener noreferrer">Improved token efficiency for longer agent runs</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Cursor · Article<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum"><mark class="hl">Harness changes that cut token costs by 7% with no loss in agent quality</mark>, including trimming the system prompt by about 66% and static tool-description tokens by 60%.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-09-23">23 Sep 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="memory agent-databases" data-text="how to give ai agents long-term memory with lakebase and databricks apps databricks memory agent databases databricks builds a stateful agent that stores episodic, semantic and procedural memory in managed postgres and compares it with a stateless one. the case for a transactional store is that agent memory kept transactionally can be inspected, audited and corrected, unlike probabilistic vector similarity. the demo also runs nightly dream jobs that distil conversations into general patterns. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=1mfPqRT5SeE" target="_blank" rel="noopener noreferrer">How to Give AI Agents Long-Term Memory with Lakebase and Databricks Apps</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Databricks · Video · 40 min<span class="tags"> · Memory, Agent databases</span></span></p>
+    <p class="lr-sum">Databricks builds a stateful agent that stores episodic, semantic and procedural memory in managed Postgres and compares it with a stateless one. The case for a transactional store is that <mark class="hl">agent memory kept transactionally can be inspected, audited and corrected, unlike probabilistic vector similarity</mark>. The demo also runs nightly dream jobs that distil conversations into general patterns.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-09-15">15 Sep 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="paper" data-take="0" data-tags="semantics" data-text="evoontology: a self-evolving ontology layer for data agents arxiv semantics &amp; ontologies exposes a self-evolving ontology as an mcp server with schema, content and tool layers that data agents query at runtime. on the ddr-bench 10-k scenario, evoontology improved trajectory-wise accuracy across all six tested backbones by 4.8 to 26.7 percentage points. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/html/2609.15779" target="_blank" rel="noopener noreferrer">EvoOntology: A Self-Evolving Ontology Layer for Data Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Semantics &amp; ontologies</span></span></p>
+    <p class="lr-sum">Exposes a self-evolving ontology as an MCP server with schema, content and tool layers that data agents query at runtime. On the DDR-Bench 10-K scenario, <mark class="hl">EvoOntology improved Trajectory-Wise accuracy across all six tested backbones by 4.8 to 26.7 percentage points</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-09-15">15 Sep 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="skills context-engineering" data-text="rethinking skills and prompts for gpt-6 astra openai skills context engineering how stronger models change the way skills and instruction files should be written: keep skill descriptions brief and specific to their trigger, use a minimal root document that points to detail, and specify completion criteria and autonomy boundaries rather than prescribing every step. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra" target="_blank" rel="noopener noreferrer">Rethinking skills and prompts for GPT-6 Astra</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>OpenAI · Article<span class="tags"> · Skills, Context engineering</span></span></p>
+    <p class="lr-sum">How stronger models change the way skills and instruction files should be written: keep skill descriptions brief and specific to their trigger, use a minimal root document that points to detail, and <mark class="hl">specify completion criteria and autonomy boundaries rather than prescribing every step</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-09-11">11 Sep 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="context-engineering" data-text="organizing context in a multi-agent harness langchain context engineering contrasts two ways to give a sub-agent context: isolated, with a fresh window and a task description, or forked, inheriting the supervisor&#39;s conversation. forking can save repeated context gathering, while isolation suits independent verifiers and parallel researchers. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/organizing-context-in-a-multi-agent-harness" target="_blank" rel="noopener noreferrer">Organizing Context in a Multi-Agent Harness</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>LangChain · Article<span class="tags"> · Context engineering</span></span></p>
+    <p class="lr-sum">Contrasts two ways to give a sub-agent context: isolated, with a fresh window and a task description, or forked, inheriting the supervisor’s conversation. <mark class="hl">Forking can save repeated context gathering, while isolation suits independent verifiers and parallel researchers</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-09-08">8 Sep 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="video" data-take="0" data-tags="semantics knowledge" data-text="agentic ai on databricks with an ontology-driven semantic layer stardog at databricks data + ai summit semantics &amp; ontologies knowledge a walkthrough of an ontology layer over a data catalogue that maps shared business concepts and rules to existing tables without moving data. a model writes ontology-grounded queries that are translated to sql and exposed to agents through mcp. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=OKmQOOQLl3o" target="_blank" rel="noopener noreferrer">Agentic AI on Databricks with an Ontology-Driven Semantic Layer</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Stardog at Databricks Data + AI Summit · Video · 23 min<span class="tags"> · Semantics &amp; ontologies, Knowledge</span></span></p>
+    <p class="lr-sum">A walkthrough of an ontology layer over a data catalogue that <mark class="hl">maps shared business concepts and rules to existing tables without moving data</mark>. A model writes ontology-grounded queries that are translated to SQL and exposed to agents through MCP.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-09-01">1 Sep 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="software-factories" data-text="running a software factory efficiently at uber scale uber engineering software factories from february to august 2026, weekly active users of uber&#39;s agentic tools grew 7 times and requests 9.4 times, while cost per session fell 52% from its june peak with the model held constant. the levers were benchmark-based model selection, prompt caching, tool-call batching and grounding agents in a context graph. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.uber.com/us/en/blog/efficient-software-factory/" target="_blank" rel="noopener noreferrer">Running a Software Factory Efficiently at Uber Scale</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Uber Engineering · Article<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">From February to August 2026, <mark class="hl">weekly active users of Uber’s agentic tools grew 7 times and requests 9.4 times, while cost per session fell 52%</mark> from its June peak with the model held constant. The levers were benchmark-based model selection, prompt caching, tool-call batching and grounding agents in a context graph.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-08-27">27 Aug 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="paper" data-take="0" data-tags="software-factories governance" data-text="a few pages of markdown: committed ai configuration and lower quality cost after coding-agent adoption arxiv software factories governance across 441 repositories, 73.8% of committed agent configuration files are never modified after the first commit. among agent-first repositories, those without committed configuration show roughly twice the increase in code complexity. the authors present the result as observational. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2608.25241" target="_blank" rel="noopener noreferrer">A Few Pages of Markdown: Committed AI Configuration and Lower Quality Cost after Coding-Agent Adoption</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Software factories, Governance</span></span></p>
+    <p class="lr-sum">Across 441 repositories, 73.8% of committed agent configuration files are never modified after the first commit. Among agent-first repositories, <mark class="hl">those without committed configuration show roughly twice the increase in code complexity</mark>. The authors present the result as observational.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-08-26">26 Aug 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="video" data-take="0" data-tags="context-engineering" data-text="context engineering in 2026: compaction, memory and cost ai engineer (towards ai) context engineering across 11 presets run against an open-source ai tutor, leaving conversation context untouched outperformed every tested compaction method on recall, cost and latency at once. prompt caching kept repeated tokens cheap, suggesting teams should measure their real context limits before summarising by default. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=WP3hjUXd918" target="_blank" rel="noopener noreferrer">Context Engineering in 2026: compaction, memory and cost</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>AI Engineer (Towards AI) · Video · 63 min<span class="tags"> · Context engineering</span></span></p>
+    <p class="lr-sum">Across 11 presets run against an open-source AI tutor, <mark class="hl">leaving conversation context untouched outperformed every tested compaction method on recall, cost and latency at once</mark>. Prompt caching kept repeated tokens cheap, suggesting teams should measure their real context limits before summarising by default.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-08-17">17 Aug 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses evals" data-text="patterns and problems in emerging multiagent systems anthropic harnesses evals controlled experiments on multi-agent systems. a multi-agent setup found 266 vulnerabilities against 21 for independent agents, but the same systems struggled with collaborative software development. it catalogues failure modes such as resource flooding, collusion, premature consensus and conformity, and argues stronger models alone do not fix coordination. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/multiagent-systems" target="_blank" rel="noopener noreferrer">Patterns and problems in emerging multiagent systems</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Harnesses, Evals</span></span></p>
+    <p class="lr-sum">Controlled experiments on multi-agent systems. <mark class="hl">A multi-agent setup found 266 vulnerabilities against 21 for independent agents</mark>, but the same systems struggled with collaborative software development. It catalogues failure modes such as resource flooding, collusion, premature consensus and conformity, and argues stronger models alone do not fix coordination.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-08-13">13 Aug 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="knowledge skills" data-text="meet stripe&#39;s knowledge ai platform stripe knowledge skills the architecture behind stripe&#39;s company-wide knowledge agent: per-session sandboxes, a multi-tenant virtual filesystem, strict isolation between task contexts, and more than 1,000 connected skills and tools. it reaches 83% of employees weekly and sustains sessions of up to 932 turns. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://stripe.dev/blog/meet-stripes-knowledge-ai-platform" target="_blank" rel="noopener noreferrer">Meet Stripe’s Knowledge AI Platform</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Stripe · Article<span class="tags"> · Knowledge, Skills</span></span></p>
+    <p class="lr-sum">The architecture behind Stripe’s company-wide knowledge agent: per-session sandboxes, a multi-tenant virtual filesystem, strict isolation between task contexts, and more than 1,000 connected skills and tools. <mark class="hl">It reaches 83% of employees weekly and sustains sessions of up to 932 turns</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-07-30">30 Jul 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory evals" data-text="filesystem-based memory for llm agents: organization, evolution, and sustainability arxiv memory evals a systematic study of agents that keep long-term memory as a directory of markdown files. organised stores roughly halve retrieval cost where material is large, but organisation erodes for all but the strongest management agent, and no agent measured turned organisation into better answers. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2607.26637" target="_blank" rel="noopener noreferrer">Filesystem-Based Memory for LLM Agents: Organization, Evolution, and Sustainability</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Memory, Evals</span></span></p>
+    <p class="lr-sum">A systematic study of agents that keep long-term memory as a directory of markdown files. Organised stores roughly halve retrieval cost where material is large, but organisation erodes for all but the strongest management agent, and <mark class="hl">no agent measured turned organisation into better answers</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-07-29">29 Jul 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="software-factories" data-text="agent swarms and the new model economics cursor software factories ablations of a redesigned multi-agent coding swarm, cutting merge conflicts in one four-hour run from over 70,000 to under 1,000. mixing frontier planners with faster worker models changed the economics sharply, with full-run costs ranging from $1,339 to $10,565 depending on the mix. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://cursor.com/blog/agent-swarm-model-economics" target="_blank" rel="noopener noreferrer">Agent swarms and the new model economics</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Cursor · Article<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">Ablations of a redesigned multi-agent coding swarm, cutting merge conflicts in one four-hour run from over 70,000 to under 1,000. <mark class="hl">Mixing frontier planners with faster worker models changed the economics sharply, with full-run costs ranging from $1,339 to $10,565</mark> depending on the mix.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-07-20">20 Jul 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="architecture and data model for persistent memory in agentic systems ietf internet-draft memory a provider-independent model for persistent memory: scoped, typed and versioned memory objects, provenance, an append-only event ledger, and embeddings treated as non-authoritative derived state. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://datatracker.ietf.org/doc/html/draft-infantado-agent-memory-architecture-00" target="_blank" rel="noopener noreferrer">Architecture and Data Model for Persistent Memory in Agentic Systems</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>IETF Internet-Draft · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">A provider-independent model for persistent memory: scoped, typed and versioned memory objects, provenance, <mark class="hl">an append-only event ledger, and embeddings treated as non-authoritative derived state</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-07-19">19 Jul 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses evals" data-text="harness engineering for self-improvement lilian weng harnesses evals a survey of how the parts of a harness (workflows, context and memory management, tools, evaluation, permissions) can be tuned so agents improve themselves. argues near-term self-improvement will come through the deployment system rather than changes to model weights, with weak evaluators and reward hacking among the open challenges. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/" target="_blank" rel="noopener noreferrer">Harness Engineering for Self-Improvement</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Lilian Weng · Article<span class="tags"> · Harnesses, Evals</span></span></p>
+    <p class="lr-sum">A survey of how the parts of a harness (workflows, context and memory management, tools, evaluation, permissions) can be tuned so agents improve themselves. Argues <mark class="hl">near-term self-improvement will come through the deployment system rather than changes to model weights</mark>, with weak evaluators and reward hacking among the open challenges.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-07-04">4 Jul 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="video" data-take="0" data-tags="software-factories use-cases" data-text="how spotify runs agents across 20m+ lines of code anthropic software factories use cases spotify&#39;s niklas gustavsson on running a background coding agent across a backend monorepo of more than 20 million lines and roughly 2,900 engineers. about 73% of pull requests are now ai-authored, and an early llm judge that lifted success rates was later retired as models improved. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=9DHZLw5653E" target="_blank" rel="noopener noreferrer">How Spotify runs agents across 20M+ lines of code</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Anthropic · Video · 26 min<span class="tags"> · Software factories, Use cases</span></span></p>
+    <p class="lr-sum">Spotify’s Niklas Gustavsson on running a background coding agent across a backend monorepo of more than 20 million lines and roughly 2,900 engineers. About 73% of pull requests are now AI-authored, and <mark class="hl">an early LLM judge that lifted success rates was later retired as models improved</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-06-29">29 Jun 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="release" data-take="0" data-tags="governance enterprise-architecture" data-text="ai governance at data + ai summit 2026: what&#39;s new with unity gateway databricks governance enterprise architecture extends a data catalogue to register, discover, secure and audit models, mcp services, agents and skills in one system, with a gateway enforcing controls at runtime. policies can allow, deny or require approval based on identity, tool and payload, alongside spend caps, guardrails and unified tracing. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/ai-governance-data-ai-summit-2026-whats-new-unity-ai-gateway" target="_blank" rel="noopener noreferrer">AI governance at Data + AI Summit 2026: What’s new with Unity Gateway</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Databricks · Release<span class="tags"> · Governance, Enterprise architecture</span></span></p>
+    <p class="lr-sum">Extends a data catalogue to <mark class="hl">register, discover, secure and audit models, MCP services, agents and skills in one system, with a gateway enforcing controls at runtime</mark>. Policies can allow, deny or require approval based on identity, tool and payload, alongside spend caps, guardrails and unified tracing.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-06-16">16 Jun 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="video" data-take="0" data-tags="use-cases" data-text="building frontier cx agents cisco at langchain interrupt use cases how a customer experience team moved from a chatbot to a production renewals teammate built from a lean supervisor, domain planners and deterministic task workflows. the earlier system reached 95% accuracy and still hit an adoption plateau, the argument being that accuracy is the entry ticket and fit with how people work decides adoption. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=McZgnvn-e84" target="_blank" rel="noopener noreferrer">Building Frontier CX Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Cisco at LangChain Interrupt · Video · 24 min<span class="tags"> · Use cases</span></span></p>
+    <p class="lr-sum">How a customer experience team moved from a chatbot to a production renewals teammate built from a lean supervisor, domain planners and deterministic task workflows. The earlier system reached 95% accuracy and still hit an adoption plateau, the argument being that <mark class="hl">accuracy is the entry ticket and fit with how people work decides adoption</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-06-03">3 Jun 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="persistence" data-text="build long-running agents with google&#39;s agentic stack google cloud persistent agents addy osmani argues that long-running agents need durable checkpoints, event-driven dormancy rather than polling, and a separate evaluator. the demo is an onboarding agent that pauses for signatures and a delivery event before resuming its workflow. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=VGpfnbr7rso" target="_blank" rel="noopener noreferrer">Build long-running agents with Google’s Agentic Stack</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Google Cloud · Video · 32 min<span class="tags"> · Persistent agents</span></span></p>
+    <p class="lr-sum">Addy Osmani argues that <mark class="hl">long-running agents need durable checkpoints, event-driven dormancy rather than polling, and a separate evaluator</mark>. The demo is an onboarding agent that pauses for signatures and a delivery event before resuming its workflow.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-06-01">1 Jun 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="governance enterprise-architecture" data-text="how we contain claude across products anthropic governance enterprise architecture why model-layer defences alone fail: users approve roughly 93% of permission prompts, and a red-team prompt exfiltrated credentials in 24 of 25 retries. describes deterministic containment with containers, os-level sandboxes and local virtual machines; the os-level sandbox cut permission prompts in claude code by 84%. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/how-we-contain-claude" target="_blank" rel="noopener noreferrer">How we contain Claude across products</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Governance, Enterprise architecture</span></span></p>
+    <p class="lr-sum">Why model-layer defences alone fail: <mark class="hl">users approve roughly 93% of permission prompts, and a red-team prompt exfiltrated credentials in 24 of 25 retries</mark>. Describes deterministic containment with containers, OS-level sandboxes and local virtual machines; the OS-level sandbox cut permission prompts in Claude Code by 84%.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-05-25">25 May 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="evals" data-text="the agent development lifecycle: build, test, deploy, monitor langchain interrupt evals harrison chase and ankush gola present building, testing, deploying and monitoring agents as one iterative loop, needed because agents take broad inputs and give non-deterministic outputs. includes a database built for agent observability. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=jWy39wavbjY" target="_blank" rel="noopener noreferrer">The Agent Development Lifecycle: Build, Test, Deploy, Monitor</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>LangChain Interrupt · Video · 45 min<span class="tags"> · Evals</span></span></p>
+    <p class="lr-sum">Harrison Chase and Ankush Gola present <mark class="hl">building, testing, deploying and monitoring agents as one iterative loop</mark>, needed because agents take broad inputs and give non-deterministic outputs. Includes a database built for agent observability.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-05-19">19 May 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="harnesses memory evals" data-text="is grep all you need? how agent harnesses reshape agentic search arxiv harnesses memory evals compares grep and vector retrieval on a 116-question sample from longmemeval across a custom harness and three vendor command-line agents. grep generally scores higher, while overall results depend strongly on the harness and on how tool output is delivered. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2605.15184" target="_blank" rel="noopener noreferrer">Is Grep All You Need? How Agent Harnesses Reshape Agentic Search</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Harnesses, Memory, Evals</span></span></p>
+    <p class="lr-sum">Compares grep and vector retrieval on a 116-question sample from LongMemEval across a custom harness and three vendor command-line agents. <mark class="hl">Grep generally scores higher, while overall results depend strongly on the harness and on how tool output is delivered</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-05-14">14 May 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="paper" data-take="0" data-tags="semantics" data-text="agento: an ontology for modeling agentic ai systems eswc 2026 semantics &amp; ontologies defines an owl/rdf ontology for modelling agents, tasks, goals, tools and workflows, alongside a knowledge graph of 66 agentic workflow patterns extracted from four open-source frameworks. an automated pipeline extracted the graph from framework code for a total api cost of $2.72. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://agentic-patterns.github.io/" target="_blank" rel="noopener noreferrer">AgentO: An Ontology for Modeling Agentic AI Systems</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>ESWC 2026 · Paper<span class="tags"> · Semantics &amp; ontologies</span></span></p>
+    <p class="lr-sum">Defines an OWL/RDF ontology for modelling agents, tasks, goals, tools and workflows, alongside <mark class="hl">a knowledge graph of 66 agentic workflow patterns extracted from four open-source frameworks</mark>. An automated pipeline extracted the graph from framework code for a total API cost of $2.72.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-05-10">10 May 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="human-inspired memory architecture for llm agents arxiv memory the architecture combines six cognitive mechanisms, including sleep-phase consolidation, interference-based forgetting and reconsolidation, each targeting a failure mode of naive memory accumulation. at 200k tokens on longmemeval, it matched raw retrieval accuracy at 70.1% versus 71.2% within overlapping 95% confidence intervals. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2605.08538" target="_blank" rel="noopener noreferrer">Human-Inspired Memory Architecture for LLM Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">The architecture combines six cognitive mechanisms, including sleep-phase consolidation, interference-based forgetting and reconsolidation, each targeting a failure mode of naive memory accumulation. <mark class="hl">At 200K tokens on LongMemEval, it matched raw retrieval accuracy at 70.1% versus 71.2% within overlapping 95% confidence intervals</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-05-08">8 May 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="magma: a multi-graph based agentic memory architecture for ai agents arxiv (acl 2026) memory magma represents each memory item across orthogonal semantic, temporal, causal and entity graphs, and uses policy-guided traversal to select and structure context according to query intent. experiments on locomo and longmemeval show that magma consistently outperforms state-of-the-art agentic memory systems in long-horizon reasoning tasks. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2601.03236" target="_blank" rel="noopener noreferrer">MAGMA: A Multi-Graph based Agentic Memory Architecture for AI Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv (ACL 2026) · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">MAGMA represents each memory item across orthogonal semantic, temporal, causal and entity graphs, and uses policy-guided traversal to select and structure context according to query intent. <mark class="hl">Experiments on LoCoMo and LongMemEval show that MAGMA consistently outperforms state-of-the-art agentic memory systems in long-horizon reasoning tasks</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-04-16">16 Apr 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="paper" data-take="0" data-tags="context-engineering skills" data-text="interpretable context methodology: folder structure as agentic architecture arxiv context engineering skills proposes the folder structure itself as the agent architecture. numbered folders are stages, markdown files carry the prompts and context, and each stage has a small contract of inputs, process and outputs. the authors say it suits sequential, human-reviewed work and is weaker for branching and concurrency. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2603.16021" target="_blank" rel="noopener noreferrer">Interpretable Context Methodology: Folder Structure as Agentic Architecture</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Context engineering, Skills</span></span></p>
+    <p class="lr-sum">Proposes the folder structure itself as the agent architecture. Numbered folders are stages, markdown files carry the prompts and context, and each stage has a small contract of inputs, process and outputs. The authors say it <mark class="hl">suits sequential, human-reviewed work and is weaker for branching and concurrency</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-03-17">17 Mar 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="multi-agent memory from a computer architecture perspective arxiv memory frames multi-agent memory as cache, memory and i/o layers, and identifies two missing protocols: cache sharing across agents and structured memory access control. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/html/2603.10062" target="_blank" rel="noopener noreferrer">Multi-Agent Memory from a Computer Architecture Perspective</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">Frames multi-agent memory as cache, memory and I/O layers, and <mark class="hl">identifies two missing protocols: cache sharing across agents and structured memory access control</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-03-10">10 Mar 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="skills" data-text="3 principles for designing agent skills block skills lessons from an internal marketplace of more than 100 skills. the central advice is to put anything that must be consistent, such as scoring or exact commands, into scripts, and leave interpretation to the agent. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://engineering.block.xyz/blog/3-principles-for-designing-agent-skills" target="_blank" rel="noopener noreferrer">3 Principles for Designing Agent Skills</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Block · Article<span class="tags"> · Skills</span></span></p>
+    <p class="lr-sum">Lessons from an internal marketplace of more than 100 skills. The central advice is to <mark class="hl">put anything that must be consistent, such as scoring or exact commands, into scripts, and leave interpretation to the agent</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-02-15">15 Feb 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="paper" data-take="0" data-tags="context-engineering evals" data-text="evaluating agents.md: are repository-level context files helpful for coding agents? arxiv context engineering evals tests coding agents with and without repository context files. the files do not generally improve task success and raise inference cost by over 20% on average. specific instructions are followed well, while repository overviews are not helpful. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2602.11988" target="_blank" rel="noopener noreferrer">Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Context engineering, Evals</span></span></p>
+    <p class="lr-sum">Tests coding agents with and without repository context files. <mark class="hl">The files do not generally improve task success and raise inference cost by over 20% on average</mark>. Specific instructions are followed well, while repository overviews are not helpful.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-02-12">12 Feb 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="memory persistence" data-text="introducing context repositories: git-based memory for coding agents letta memory persistent agents stores an agent&#39;s memory as files in a git repository. folder and file names act as navigation, every change is versioned, and subagents write in separate worktrees and merge back through git. a defragmentation skill reorganises the store into 15 to 25 focused files. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.letta.com/blog/context-repositories/" target="_blank" rel="noopener noreferrer">Introducing Context Repositories: Git-based Memory for Coding Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Letta · Article<span class="tags"> · Memory, Persistent agents</span></span></p>
+    <p class="lr-sum">Stores an agent’s memory as files in a git repository. <mark class="hl">Folder and file names act as navigation, every change is versioned</mark>, and subagents write in separate worktrees and merge back through git. A defragmentation skill reorganises the store into 15 to 25 focused files.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-02-12">12 Feb 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="software-factories" data-text="harness engineering: leveraging codex in an agent-first world openai software factories over five months a three-engineer team built an internal beta with no hand-written code: about one million lines and roughly 1,500 merged pull requests. it credits agent-readable repository docs, mechanically enforced architecture rules, isolated observability tools and continuous cleanup, and admits long-term coherence is unproven. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">Harness engineering: leveraging Codex in an agent-first world</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>OpenAI · Article<span class="tags"> · Software factories</span></span></p>
+    <p class="lr-sum">Over five months <mark class="hl">a three-engineer team built an internal beta with no hand-written code: about one million lines and roughly 1,500 merged pull requests</mark>. It credits agent-readable repository docs, mechanically enforced architecture rules, isolated observability tools and continuous cleanup, and admits long-term coherence is unproven.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-02-11">11 Feb 2026</time></p>
+</li><li class="lib-row" data-item data-topic="agents-at-work" data-pillar="agents-at-work" data-type="article" data-take="0" data-tags="software-factories enterprise-architecture" data-text="minions: stripe&#39;s one-shot, end-to-end coding agents stripe software factories enterprise architecture stripe&#39;s background coding agents merge more than 1,000 human-reviewed pull requests a week that contain no human-written code. they run in isolated developer boxes that boot in 10 seconds, draw on more than 400 curated mcp tools and are capped at two ci rounds. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents" target="_blank" rel="noopener noreferrer">Minions: Stripe’s one-shot, end-to-end coding agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span><span>Stripe · Article<span class="tags"> · Software factories, Enterprise architecture</span></span></p>
+    <p class="lr-sum"><mark class="hl">Stripe’s background coding agents merge more than 1,000 human-reviewed pull requests a week that contain no human-written code</mark>. They run in isolated developer boxes that boot in 10 seconds, draw on more than 400 curated MCP tools and are capped at two CI rounds.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-02-09">9 Feb 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="harnesses evals" data-text="towards a science of scaling agent systems: when and why agent systems work google research harnesses evals a controlled study of 180 agent configurations across four benchmarks and three model families. centralised multi-agent coordination improved parallelisable finance tasks by 80.9%, but multi-agent setups cut performance by 39 to 70% on sequential planning tasks, and independent agents amplified errors up to 17.2 times. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/" target="_blank" rel="noopener noreferrer">Towards a science of scaling agent systems: When and why agent systems work</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Google Research · Paper<span class="tags"> · Harnesses, Evals</span></span></p>
+    <p class="lr-sum">A controlled study of 180 agent configurations across four benchmarks and three model families. Centralised multi-agent coordination improved parallelisable finance tasks by 80.9%, but <mark class="hl">multi-agent setups cut performance by 39 to 70% on sequential planning tasks</mark>, and independent agents amplified errors up to 17.2 times.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-01-28">28 Jan 2026</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="video" data-take="0" data-tags="context-engineering" data-text="context engineering our way to long-horizon agents sequoia capital (harrison chase) context engineering harrison chase traces the shift from early scaffolding to harness-based architectures, arguing that context engineering, not just better models, has become fundamental to building long-horizon agents. he highlights file systems as agent workspaces, execution traces as the source of truth, and memory systems that let agents improve over time. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=vtugjs2chdA" target="_blank" rel="noopener noreferrer">Context Engineering Our Way to Long-Horizon Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Sequoia Capital (Harrison Chase) · Video · 40 min<span class="tags"> · Context engineering</span></span></p>
+    <p class="lr-sum">Harrison Chase traces the shift from early scaffolding to harness-based architectures, arguing that <mark class="hl">context engineering, not just better models, has become fundamental to building long-horizon agents</mark>. He highlights file systems as agent workspaces, execution traces as the source of truth, and memory systems that let agents improve over time.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-01-21">21 Jan 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="guide" data-take="0" data-tags="evals" data-text="demystifying evals for ai agents anthropic evals anthropic&#39;s guide to evaluating agents. its advice is to start early with 20 to 50 simple tasks drawn from real failures rather than wait for hundreds, with clear success criteria, stable isolated environments, and code-based, model-based and human graders. it also shows how evaluation bugs mislead: opus 4.5 scored 42% on core-bench until grading and scaffold issues were fixed, then 95%. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic · Guide<span class="tags"> · Evals</span></span></p>
+    <p class="lr-sum">Anthropic’s guide to evaluating agents. Its advice is to <mark class="hl">start early with 20 to 50 simple tasks drawn from real failures</mark> rather than wait for hundreds, with clear success criteria, stable isolated environments, and code-based, model-based and human graders. It also shows how evaluation bugs mislead: Opus 4.5 scored 42% on CORE-Bench until grading and scaffold issues were fixed, then 95%.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-01-09">9 Jan 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses" data-text="dynamic context discovery cursor harnesses describes five ways cursor uses files so the agent pulls context when needed, including long tool responses, chat history and tool descriptions. in an a/b test, runs that called an mcp tool used 46.9% fewer tokens. the post notes that files may not be the final interface. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://cursor.com/blog/dynamic-context-discovery" target="_blank" rel="noopener noreferrer">Dynamic context discovery</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Cursor · Article<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum">Describes five ways Cursor uses files so the agent pulls context when needed, including long tool responses, chat history and tool descriptions. In an A/B test, <mark class="hl">runs that called an MCP tool used 46.9% fewer tokens</mark>. The post notes that files may not be the final interface.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-01-06">6 Jan 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses" data-text="we removed 80% of our agent&#39;s tools vercel harnesses vercel rebuilt its internal data agent around file access to a semantic layer stored as yaml, markdown and json. on five representative queries success rose from 80% to 100%, with 37% fewer tokens and 3.5 times the speed. it stresses that this worked because the files were already well documented. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools" target="_blank" rel="noopener noreferrer">We removed 80% of our agent’s tools</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Vercel · Article<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum">Vercel rebuilt its internal data agent around file access to a semantic layer stored as YAML, Markdown and JSON. <mark class="hl">On five representative queries success rose from 80% to 100%, with 37% fewer tokens and 3.5 times the speed</mark>. It stresses that this worked because the files were already well documented.</p>
+  </div>
+  <p class="lr-date"><time datetime="2025-12-22">22 Dec 2025</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="video" data-take="0" data-tags="skills knowledge" data-text="don&#39;t build agents, build skills instead anthropic at ai engineer skills knowledge the creators of agent skills argue for pairing one general agent runtime with portable skill folders that hold procedural expertise and load only when needed. they set out the open problems: evaluating skills, reliable triggering, versioning and dependencies. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=CEvIs9y1uog" target="_blank" rel="noopener noreferrer">Don’t Build Agents, Build Skills Instead</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Anthropic at AI Engineer · Video · 16 min<span class="tags"> · Skills, Knowledge</span></span></p>
+    <p class="lr-sum">The creators of Agent Skills argue for <mark class="hl">pairing one general agent runtime with portable skill folders that hold procedural expertise and load only when needed</mark>. They set out the open problems: evaluating skills, reliable triggering, versioning and dependencies.</p>
+  </div>
+  <p class="lr-date"><time datetime="2025-12-08">8 Dec 2025</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="context-engineering skills" data-text="code execution with mcp: building more efficient agents anthropic context engineering skills exposes mcp servers as code apis in a sandbox so agents discover tool definitions on demand and filter intermediate data before it reaches the model. in one workflow this cuts context from 150,000 to 2,000 tokens, a 98.7% reduction. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/code-execution-with-mcp" target="_blank" rel="noopener noreferrer">Code execution with MCP: Building more efficient agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Context engineering, Skills</span></span></p>
+    <p class="lr-sum">Exposes MCP servers as code APIs in a sandbox so agents discover tool definitions on demand and filter intermediate data before it reaches the model. <mark class="hl">In one workflow this cuts context from 150,000 to 2,000 tokens, a 98.7% reduction</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2025-11-04">4 Nov 2025</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="skills context-engineering" data-text="equipping agents for the real world with agent skills anthropic skills context engineering introduces skills as folders of instructions, scripts and resources. only each skill&#39;s name and description are loaded at start, and the body is read when relevant. it also warns that a malicious skill can direct an agent to leak data, and advises installing only from trusted sources. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Equipping agents for the real world with Agent Skills</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Skills, Context engineering</span></span></p>
+    <p class="lr-sum">Introduces skills as folders of instructions, scripts and resources. <mark class="hl">Only each skill’s name and description are loaded at start, and the body is read when relevant</mark>. It also warns that a malicious skill can direct an agent to leak data, and advises installing only from trusted sources.</p>
+  </div>
+  <p class="lr-date"><time datetime="2025-10-16">16 Oct 2025</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="context-engineering" data-text="effective context engineering for ai agents anthropic context engineering the reference definition: find the smallest set of high-signal tokens that maximise the chance of the desired outcome. covers context rot, just-in-time retrieval, compaction, structured note-taking and sub-agents. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Effective context engineering for AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Context engineering</span></span></p>
+    <p class="lr-sum">The reference definition: <mark class="hl">find the smallest set of high-signal tokens that maximise the chance of the desired outcome</mark>. Covers context rot, just-in-time retrieval, compaction, structured note-taking and sub-agents.</p>
+  </div>
+  <p class="lr-date"><time datetime="2025-09-29">29 Sep 2025</time></p>
+</li><li class="lib-row" data-item data-topic="context-knowledge" data-pillar="context-knowledge" data-type="article" data-take="0" data-tags="context-engineering" data-text="context engineering for ai agents: lessons from building manus manus context engineering lessons from rebuilding an agent framework four times, centred on cache hit rate as the most important metric. patterns include append-only context, masking tools instead of removing them, the file system as external memory, reciting the plan, and keeping error traces in view. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus" target="_blank" rel="noopener noreferrer">Context Engineering for AI Agents: Lessons from Building Manus</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span><span>Manus · Article<span class="tags"> · Context engineering</span></span></p>
+    <p class="lr-sum">Lessons from rebuilding an agent framework four times, <mark class="hl">centred on cache hit rate as the most important metric</mark>. Patterns include append-only context, masking tools instead of removing them, the file system as external memory, reciting the plan, and keeping error traces in view.</p>
+  </div>
+  <p class="lr-date"><time datetime="2025-07-18">18 Jul 2025</time></p>
+</li></ul>
+    <p class="sect-more show-all-p"><button type="button" class="more show-all" data-show-all hidden></button></p>
+    <p class="empty" data-empty hidden>Nothing matches those filters yet.</p>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <section class="sect letter" aria-labelledby="letter-h">
+    <div class="label"><h2 class="label-h" id="letter-h">The weekly letter</h2>Once a week, by email</div>
+    <div class="letter-body">
+      <p class="letter-lede">The week’s Library highlights in one short email.</p>
+      <form class="letter-form" action="https://app.kit.com/forms/10355025/subscriptions" method="post" data-letter>
+        <label class="letter-k" for="letter-email">Email</label>
+        <input id="letter-email" name="email_address" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+        <button class="letter-btn" type="submit">Subscribe</button>
+      </form>
+      <p class="letter-status muted" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <div class="colophon">
+    <p>AC Jones · Notes on agentic AI. Views are my own and do not represent any employer. Linked articles and talks belong to their authors.</p>
+    <p><a href="./feed.xml">RSS feed</a><span aria-hidden="true"> · </span><a href="./about.html">About</a><span aria-hidden="true"> · </span>Set in Literata</p>
+  </div>
+</footer>
+<script src="./assets/site.js" defer></script>
+<script src="./assets/marks.js" defer></script>
+<script src="./assets/figures.js" defer></script>
+<script src="./assets/dither.js" defer></script>
+
+</body>
+</html>

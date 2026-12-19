@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Agents · AC Jones</title>
+<meta name="description" content="How an agent works: the harness around the model, the memory it keeps, the stores it runs on, and how it is tested.">
+<meta property="og:title" content="Building Agents · AC Jones">
+<meta property="og:description" content="How an agent works: the harness around the model, the memory it keeps, the stores it runs on, and how it is tested.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E4E1DA">
+<link rel="canonical" href="https://acjonesadvisory.com/topics/building-agents.html">
+<link rel="alternate" type="application/rss+xml" title="AC Jones" href="../feed.xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem('acj-marks')==='off')document.documentElement.classList.add('marks-off')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/marks.css">
+<link rel="stylesheet" href="../assets/figures.css">
+<link rel="stylesheet" href="../assets/dither.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <div class="dateline"><span>Aaron C. Jones, writing from Hong Kong</span><span class="dl-right"><span class="dl-switch"><button type="button" class="marks-switch" data-marks-toggle aria-pressed="true" title="Show or hide my highlights"><span class="ms-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="ms-label">Marks</span><span class="ms-state" aria-hidden="true">on</span></button></span><span><span class="dl-k">Updated </span><time datetime="2026-12-18">18 December 2026</time></span></span></div>
+  <div class="nameplate">
+    <a class="title" href="../index.html"><span class="wordmark">AC Jones</span><span class="tagline">Notes on agentic AI</span></a>
+  </div>
+  <div class="navrow">
+    <nav class="primary" aria-label="Primary"><ul>
+      <li><a href="../library.html">Library</a></li><li><a href="../topics/index.html" aria-current="page">Topics</a></li><li><a href="../about.html">About</a></li>
+    </ul></nav>
+    <span class="nav-switch"><button type="button" class="marks-switch" data-marks-toggle aria-pressed="true" title="Show or hide my highlights"><span class="ms-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="ms-label">Marks</span><span class="ms-state" aria-hidden="true">on</span></button></span>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<div data-topic="building-agents">
+<section class="sect topic-head">
+  <div class="label"><p class="label-h">Topic 1 of 3</p><p>Primer updated 13 Dec 2026</p></div>
+  <div class="sect-body topic-top">
+    <div class="topic-text">
+      <h1 class="page-title topic-title"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Building Agents</span></h1>
+      <p class="lede">How an agent works: the harness around the model, the memory it keeps, the stores it runs on, and how it is tested.</p>
+      <div class="prose"><p>A model becomes an agent when something wraps it: a loop that lets it act, tools it can call, and a place to keep what it learns. Each of those parts is a design problem in its own right, and agents that hold up in production tend to get all of them right, not one.</p>
+<p>The harness sets how much structure sits around the model, how work that runs for hours or days survives a restart, and how results are checked. Memory decides what is worth keeping from one session to the next. Production systems are converging on tiers (the context window, a store for the task in hand, long-term memory), and a newer idea, often called dreaming, has a separate process review past sessions and correct what the agent wrote down. The data stores underneath need isolation per agent, safe concurrent writes and a record of where each memory came from. Evaluation runs across all of it, because none of the parts can be tuned without a way to tell whether the agent got better.</p>
+<h2>Open questions I’m tracking</h2>
+<ul>
+<li>How much harness a strong model needs, and when a simpler one wins.</li>
+<li>Shared memory across many agents: coherence, conflicts and access control.</li>
+<li>Who owns, audits and deletes an agent’s memories.</li>
+<li>Whether agent-native databases become a category or a set of patterns on Postgres and the lakehouse.</li>
+</ul>
+</div>
+    </div>
+    <div class="topic-fig"><figure class="fig fig--large" data-figure="building-agents" data-topic="building-agents" data-step="3" data-steps="4" data-captions="[&quot;A model&quot;,&quot;Add a harness&quot;,&quot;Add memory&quot;,&quot;Model, harness, memory, tools&quot;]" tabindex="0" role="button" aria-label="Model, harness, memory, tools. Activate to step diagram."><svg class="fig-svg" viewBox="20 18 280 164" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><pattern id="fig-d-bui-7" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="var(--paper)"/><circle cx="1" cy="1" r="0.82" fill="var(--c)"/><circle cx="3" cy="3" r="0.82" fill="var(--c)"/></pattern><pattern id="fig-dl-bui-7" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="var(--paper)"/><circle cx="1.5" cy="1.5" r="0.68" fill="var(--c)"/></pattern></defs><g class="fig-base"><polygon points="160,84 218.89,118 160,152 101.11,118" fill="none" stroke="var(--rule-soft)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="2 3"/></g><g class="fig-state" data-state="0"><polygon points="135.75,106 160,120 160,92 135.75,78" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="184.25,106 160,120 160,92 184.25,78" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,64 184.25,78 160,92 135.75,78" fill="url(#fig-d-bui-7)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/></g><g class="fig-state" data-state="1"><polygon points="113.23,118 160,145 160,138 113.23,111" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="206.77,118 160,145 160,138 206.77,111" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,84 206.77,111 160,138 113.23,111" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="160" y1="86" x2="160" y2="45" stroke="var(--c)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="2 2"/><polygon points="135.75,107 160,121 160,93 135.75,79" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="184.25,107 160,121 160,93 184.25,79" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,65 184.25,79 160,93 135.75,79" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,45 203.3,70 160,95 116.7,70" fill="none" stroke="var(--c)" stroke-width="1.25" vector-effect="non-scaling-stroke"/><line x1="203.3" y1="111" x2="203.3" y2="70" stroke="var(--c)" stroke-width="1.25" vector-effect="non-scaling-stroke"/><line x1="116.7" y1="111" x2="116.7" y2="70" stroke="var(--c)" stroke-width="1.25" vector-effect="non-scaling-stroke"/><line x1="160" y1="136" x2="160" y2="95" stroke="var(--c)" stroke-width="1.25" vector-effect="non-scaling-stroke"/></g><g class="fig-state" data-state="2"><polygon points="113.23,118 160,145 160,138 113.23,111" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="206.77,118 160,145 160,138 206.77,111" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,84 206.77,111 160,138 113.23,111" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="160" y1="86" x2="160" y2="45" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="2 2"/><polygon points="135.75,107 160,121 160,93 135.75,79" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="184.25,107 160,121 160,93 184.25,79" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,65 184.25,79 160,93 135.75,79" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,45 203.3,70 160,95 116.7,70" fill="none" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="203.3" y1="111" x2="203.3" y2="70" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="116.7" y1="111" x2="116.7" y2="70" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="160" y1="136" x2="160" y2="95" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="126.23" y1="121.5" x2="120.16" y2="125" stroke="var(--c)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="147.01" y1="133.5" x2="140.95" y2="137" stroke="var(--c)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="95.91,137 127.09,155 127.09,142 95.91,124" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="146.14,144 127.09,155 127.09,142 146.14,131" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="114.97,113 146.14,131 127.09,142 95.91,124" fill="url(#fig-d-bui-7)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="116.7" y1="117" x2="139.22" y2="130" stroke="var(--c)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="108.04" y1="122" x2="130.56" y2="135" stroke="var(--c)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="106.31" y1="136.5" x2="116.7" y2="142.5" stroke="var(--ink)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></g><g class="fig-state" data-state="3"><polygon points="113.23,118 160,145 160,138 113.23,111" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="206.77,118 160,145 160,138 206.77,111" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,84 206.77,111 160,138 113.23,111" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="160" y1="86" x2="160" y2="45" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="2 2"/><polygon points="135.75,107 160,121 160,93 135.75,79" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="184.25,107 160,121 160,93 184.25,79" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,65 184.25,79 160,93 135.75,79" fill="url(#fig-d-bui-7)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="160,45 203.3,70 160,95 116.7,70" fill="none" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="203.3" y1="111" x2="203.3" y2="70" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="116.7" y1="111" x2="116.7" y2="70" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="160" y1="136" x2="160" y2="95" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="126.23" y1="121.5" x2="120.16" y2="125" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="147.01" y1="133.5" x2="140.95" y2="137" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="95.91,137 127.09,155 127.09,142 95.91,124" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="146.14,144 127.09,155 127.09,142 146.14,131" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="114.97,113 146.14,131 127.09,142 95.91,124" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="116.7" y1="117" x2="139.22" y2="130" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="108.04" y1="122" x2="130.56" y2="135" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="106.31" y1="136.5" x2="116.7" y2="142.5" stroke="var(--ink)" stroke-width="1.2" vector-effect="non-scaling-stroke"/><line x1="193.77" y1="113.5" x2="206.77" y2="121" stroke="var(--c)" stroke-width="1.2" vector-effect="non-scaling-stroke"/><circle cx="193.77" cy="113.5" r="1.9" fill="var(--c)"/><polygon points="199.84,134 215.43,143 215.43,128 199.84,119" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="229.28,135 215.43,143 215.43,128 229.28,120" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="213.69,111 229.28,120 215.43,128 199.84,119" fill="url(#fig-dl-bui-7)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="172.99" y1="125.5" x2="185.98" y2="133" stroke="var(--c)" stroke-width="1.2" vector-effect="non-scaling-stroke"/><circle cx="172.99" cy="125.5" r="1.9" fill="var(--c)"/><polygon points="179.05,146 194.64,155 194.64,140 179.05,131" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="208.5,147 194.64,155 194.64,140 208.5,132" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/><polygon points="192.91,123 208.5,132 194.64,140 179.05,131" fill="url(#fig-dl-bui-7)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/></g></svg><figcaption class="fig-cap" aria-live="polite">Model, harness, memory, tools</figcaption></figure></div>
+  </div>
+</section>
+<div class="filterable" data-filterable>
+<section class="sect tag-sect">
+  <div class="label"><h2 class="label-h">Tags</h2><p>Narrow the sources</p></div>
+  <div class="sect-body"><div class="filter-wrap"><ul class="filter" data-filter="tag" aria-label="Filter by tag">
+    <li><button type="button" data-value="all" aria-pressed="true"><span>All tags</span><span class="count">37</span></button></li>
+    <li><button type="button" data-value="harnesses" data-topic="" aria-pressed="false"><span>Harnesses</span><span class="count">13</span></button></li><li><button type="button" data-value="memory" data-topic="" aria-pressed="false"><span>Memory</span><span class="count">18</span></button></li><li><button type="button" data-value="persistence" data-topic="" aria-pressed="false"><span>Persistent agents</span><span class="count">5</span></button></li><li><button type="button" data-value="agent-databases" data-topic="" aria-pressed="false"><span>Agent databases</span><span class="count">5</span></button></li><li><button type="button" data-value="evals" data-topic="" aria-pressed="false"><span>Evals</span><span class="count">10</span></button></li>
+  </ul></div></div>
+</section>
+<section class="sect ">
+  <div class="label"><h2 class="label-h">In the library</h2><p><span data-count aria-live="polite">37 sources</span>, newest first</p></div>
+  <div class="sect-body"><ul class="lib refreshable" data-list data-unit="source" data-limit="12"><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="release" data-take="0" data-tags="evals" data-text="raven-1: a model for evaluating agent trajectories langchain evals langchain introduces a trajectory model built to read whole agent sessions, including ones that run to millions of tokens, and point to the evidence behind each judgment. because it is cheap enough to run on every trajectory, continuous evaluation of all production traffic becomes practical rather than checking a small sample. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener noreferrer">raven-1: a model for evaluating agent trajectories</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>LangChain · Release<span class="tags"> · Evals</span></span></p>
+    <p class="lr-sum">LangChain introduces a Trajectory Model built to read whole agent sessions, including ones that run to millions of tokens, and point to the evidence behind each judgment. Because <mark class="hl">it is cheap enough to run on every trajectory, continuous evaluation of all production traffic becomes practical</mark> rather than checking a small sample.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-16">16 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="guide" data-take="0" data-tags="persistence" data-text="building persistent agents langchain persistent agents a white paper on persistent agents, which work toward a goal that outlasts any single run, stay always on, improve over time and work across people and surfaces. its central argument is that exact behaviour cannot be specified for such agents without stripping away their autonomy, so behaviour is shaped through three lenses: designed, observed and governed. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener noreferrer">Building Persistent Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>LangChain · Guide<span class="tags"> · Persistent agents</span></span></p>
+    <p class="lr-sum">A white paper on persistent agents, which work toward a goal that outlasts any single run, stay always on, improve over time and work across people and surfaces. Its central argument is that <mark class="hl">exact behaviour cannot be specified for such agents without stripping away their autonomy</mark>, so behaviour is shaped through three lenses: designed, observed and governed.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-08">8 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="harnesses" data-text="freehand: the bitter lesson comes to agent harnesses microsoft research harnesses freehand is a harness built on one rule, give the model a shell, its own memory and a meter, and let it decide everything else. across five domains it outscores the first-party harness of each frontier model in all 11 settings, by 5.1 points on average at 45% lower cost. with lower-tier models the first-party harnesses win again. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener noreferrer">Freehand: The Bitter Lesson Comes to Agent Harnesses</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Microsoft Research · Paper<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum">Freehand is a harness built on one rule, give the model a shell, its own memory and a meter, and let it decide everything else. Across five domains <mark class="hl">it outscores the first-party harness of each frontier model in all 11 settings, by 5.1 points on average at 45% lower cost</mark>. With lower-tier models the first-party harnesses win again.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-01">1 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="memory" data-text="the components of agent memory anthropic memory anthropic sets out how it thinks about memory for claude. the agent writes notes as it works, then reviews its own logs offline, a step called dreaming, to correct mistakes and reorganise what it knows. tests on a continual-learning benchmark and on pokémon red show stronger models keeping far fewer, better notes. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">The components of agent memory</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">Anthropic sets out how it thinks about memory for Claude. The agent writes notes as it works, then reviews its own logs offline, a step called dreaming, to correct mistakes and reorganise what it knows. Tests on a continual-learning benchmark and on Pokémon Red show <mark class="hl">stronger models keeping far fewer, better notes</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-06">6 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="memory" data-text="memcurrent: designing persistent memory for production agents databricks memory memcurrent keeps two kinds of memory, an append-only log of session traces and a set of distilled learnings stored as files with an index, and consolidates them with an offline &quot;dreaming&quot; pipeline. on databricks&#39; internal benchmark it triples the agent&#39;s pass rate over no memory while using 31% fewer tokens and running 26% faster. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents" target="_blank" rel="noopener noreferrer">MemCurrent: Designing Persistent Memory for Production Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Databricks · Article<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">MemCurrent keeps two kinds of memory, an append-only log of session traces and a set of distilled learnings stored as files with an index, and consolidates them with an offline “dreaming” pipeline. On Databricks’ internal benchmark <mark class="hl">it triples the agent’s pass rate over no memory while using 31% fewer tokens</mark> and running 26% faster.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-20">20 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="memory" data-text="learning while you sleep: beyond memory to dreaming, with lamis mukta (anthropic) ai native devcon memory lamis mukta of anthropic&#39;s applied ai team traces a year of context engineering, from instruction files to memory tools to skills, and lands on memory as a plain file system the agent searches. she covers what it takes in production (versioning, concurrency, permissions, portability) and introduces dreaming, a separate offline process that reviews transcripts across sessions and proposes changes to memory. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=tTcxVv8HHNw" target="_blank" rel="noopener noreferrer">Learning while you sleep: Beyond memory to dreaming, with Lamis Mukta (Anthropic)</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>AI Native DevCon · Video · 32 min<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">Lamis Mukta of Anthropic’s applied AI team traces a year of context engineering, from instruction files to memory tools to skills, and <mark class="hl">lands on memory as a plain file system the agent searches</mark>. She covers what it takes in production (versioning, concurrency, permissions, portability) and introduces dreaming, a separate offline process that reviews transcripts across sessions and proposes changes to memory.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-06-22">22 Jun 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="agent-databases" data-text="plasmod: an agent-native database for event-derived memory, state, and evidence arxiv agent databases plasmod treats an agent&#39;s evolving execution context as persistent database state, recording runtime activity as causally linked events and materialising typed, versioned memories, agent states and artifacts with explicit relations. retrieval candidates are hydrated from canonical objects, with evidence including version, relation, provenance and policy context. the evaluation reports competitive retrieval, efficient ingestion and accurate dynamic state access. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2612.07772" target="_blank" rel="noopener noreferrer">Plasmod: An Agent-Native Database for Event-Derived Memory, State, and Evidence</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Agent databases</span></span></p>
+    <p class="lr-sum"><mark class="hl">Plasmod treats an agent’s evolving execution context as persistent database state</mark>, recording runtime activity as causally linked events and materialising typed, versioned memories, agent states and artifacts with explicit relations. Retrieval candidates are hydrated from canonical objects, with evidence including version, relation, provenance and policy context. The evaluation reports competitive retrieval, efficient ingestion and accurate dynamic state access.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-04">4 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="strata: spatiotemporal alignment of agentic memory for long-horizon preference tracking microsoft research memory the authors argue that long-term memory should be framed as state inference (what is the value of an attribute at a given time) rather than retrieval. strata stores preferences as evolutionary chains in a traversable graph that the agent navigates with tool calls. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.microsoft.com/en-us/research/publication/strata-spatiotemporal-alignment-of-agentic-memory-for-long-horizon-preference-tracking/" target="_blank" rel="noopener noreferrer">STRATA: Spatiotemporal Alignment of Agentic Memory for Long-Horizon Preference Tracking</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Microsoft Research · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">The authors argue that <mark class="hl">long-term memory should be framed as state inference (what is the value of an attribute at a given time) rather than retrieval</mark>. STRATA stores preferences as evolutionary chains in a traversable graph that the agent navigates with tool calls.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-01">1 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="a survey of agent memory in the second half: towards self-evolving and long-horizon agents arxiv memory a survey of 218 papers that takes a systems view of agent memory as an integrated hierarchy, from selection and retention to consolidation and skill formation, including multi-agent memory routing and isolation. it argues that memory management itself is becoming a trainable, self-evolving capability rather than passive storage. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/html/2602.06052" target="_blank" rel="noopener noreferrer">A Survey of Agent Memory in the Second Half: Towards Self-Evolving and Long-Horizon Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">A survey of 218 papers that takes a systems view of agent memory as an integrated hierarchy, from selection and retention to consolidation and skill formation, including multi-agent memory routing and isolation. It argues that <mark class="hl">memory management itself is becoming a trainable, self-evolving capability</mark> rather than passive storage.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-09">9 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="memory" data-text="is trajectory search all you need for agent memory? letta memory on letta&#39;s frontiermemory evaluation, agents using memory consolidated offline (dreamed) beat plain search over past sessions, with a 91.1% pass rate against 66.7% for one model, at lower cost per task. it also warns that weaker models can produce bad dreams. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.letta.com/blog/is-search-all-you-need/" target="_blank" rel="noopener noreferrer">Is trajectory search all you need for agent memory?</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Letta · Article<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">On Letta’s FrontierMemory evaluation, <mark class="hl">agents using memory consolidated offline (dreamed) beat plain search over past sessions, with a 91.1% pass rate against 66.7%</mark> for one model, at lower cost per task. It also warns that weaker models can produce bad dreams.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-04">4 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="evals" data-text="fine-tuning an open model on our docs agent&#39;s traces langchain evals langchain fine-tuned an open model on production traces from its docs agent, lifting its held-out benchmark score from 0.679 to 0.735 at 83% lower cost than the frontier model it was compared with. in production it had the best groundedness of three models, though it answered about twice as slowly. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces" target="_blank" rel="noopener noreferrer">Fine-tuning an open model on our docs agent’s traces</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>LangChain · Article<span class="tags"> · Evals</span></span></p>
+    <p class="lr-sum">LangChain fine-tuned an open model on production traces from its docs agent, <mark class="hl">lifting its held-out benchmark score from 0.679 to 0.735 at 83% lower cost</mark> than the frontier model it was compared with. In production it had the best groundedness of three models, though it answered about twice as slowly.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-12-02">2 Dec 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="harnesses memory" data-text="lessons from building agents on the claude platform anthropic harnesses memory anthropic&#39;s managed agents team explains that it built the same agent infrastructure three times internally before turning it into a product. its main lesson is that useful agent primitives such as sandboxes, file systems and skills emerge as models get smarter. the talk also covers separating the harness from the execution environment and how dreaming consolidates memory between sessions. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=8Aoq6mJeAXI" target="_blank" rel="noopener noreferrer">Lessons from building agents on the Claude Platform</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic · Video · 16 min<span class="tags"> · Harnesses, Memory</span></span></p>
+    <p class="lr-sum">Anthropic’s Managed Agents team explains that it built the same agent infrastructure three times internally before turning it into a product. Its main lesson is that <mark class="hl">useful agent primitives such as sandboxes, file systems and skills emerge as models get smarter</mark>. The talk also covers separating the harness from the execution environment and how dreaming consolidates memory between sessions.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-24">24 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="agent-databases" data-text="database for ai agents: 5 evaluation criteria databricks agent databases a vendor-authored checklist of five criteria for databases serving agents: branch-per-agent isolation, scale-to-zero compute, hybrid search in one query, acid under concurrency and unified access without etl lag. its customer example is superhuman, which cut a data integration timeline from nearly three months to about two weeks. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/database-for-ai-agents" target="_blank" rel="noopener noreferrer">Database for AI Agents: 5 Evaluation Criteria</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Databricks · Article<span class="tags"> · Agent databases</span></span></p>
+    <p class="lr-sum">A vendor-authored checklist of five criteria for databases serving agents: <mark class="hl">branch-per-agent isolation, scale-to-zero compute, hybrid search in one query, ACID under concurrency and unified access without ETL lag</mark>. Its customer example is Superhuman, which cut a data integration timeline from nearly three months to about two weeks.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-24">24 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="release" data-take="0" data-tags="memory agent-databases" data-text="introducing amazon opensearch memory: persistent memory for ai agents aws memory agent databases a serverless store that records conversation events, derives and consolidates memories, and retrieves context across sessions. on a 500-question longmemeval-s run it scored 93.0% using about 13,500 context tokens per question, against 95.2% with full history at about 167,000 tokens. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://aws.amazon.com/blogs/big-data/introducing-amazon-opensearch-memory-persistent-memory-for-ai-agents/" target="_blank" rel="noopener noreferrer">Introducing Amazon OpenSearch Memory: Persistent memory for AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>AWS · Release<span class="tags"> · Memory, Agent databases</span></span></p>
+    <p class="lr-sum">A serverless store that records conversation events, derives and consolidates memories, and retrieves context across sessions. On a 500-question LongMemEval-S run <mark class="hl">it scored 93.0% using about 13,500 context tokens per question, against 95.2% with full history at about 167,000 tokens</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-18">18 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="harnesses persistence" data-text="harness-as-a-service: building with the agents api openai devday harnesses persistent agents openai explains why it now offers the codex harness as a managed service through the agents api. teams told openai that knowing the tools, data and environment an agent needs does not mean wanting to run the harness. developers define tools, data, instructions and environment, while openai runs and keeps improving the harness, including durable state for long-running tasks. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=b7l_Dhe1h8M" target="_blank" rel="noopener noreferrer">Harness-as-a-Service: Building with the Agents API</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>OpenAI DevDay · Video · 20 min<span class="tags"> · Harnesses, Persistent agents</span></span></p>
+    <p class="lr-sum">OpenAI explains why it now offers the Codex harness as a managed service through the Agents API. Teams told OpenAI that <mark class="hl">knowing the tools, data and environment an agent needs does not mean wanting to run the harness</mark>. Developers define tools, data, instructions and environment, while OpenAI runs and keeps improving the harness, including durable state for long-running tasks.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-11">11 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses evals" data-text="agent distraction google harnesses evals from traces covering hundreds of millions of agent steps, google found that stale todo and fixme references pull coding agents into unprompted detours that cost 70% more steps and 77% more tokens. cleanup agents then removed thousands of stale references with over 95% reviewer acceptance. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://developers.googleblog.com/agent-distraction/" target="_blank" rel="noopener noreferrer">Agent Distraction</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Google · Article<span class="tags"> · Harnesses, Evals</span></span></p>
+    <p class="lr-sum">From traces covering hundreds of millions of agent steps, Google found that <mark class="hl">stale TODO and FIXME references pull coding agents into unprompted detours that cost 70% more steps and 77% more tokens</mark>. Cleanup agents then removed thousands of stale references with over 95% reviewer acceptance.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-11-06">6 Nov 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="release" data-take="0" data-tags="memory agent-databases" data-text="introducing agent memory on databricks databricks memory agent databases a memory service backed by a transactional database, combining managed sessions, searchable long-term memory and background memory pipelines built on the memcurrent research. internal benchmarks show roughly three times as many tasks passed with 31% fewer tokens. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.databricks.com/blog/introducing-agent-memory-databricks" target="_blank" rel="noopener noreferrer">Introducing Agent Memory on Databricks</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Databricks · Release<span class="tags"> · Memory, Agent databases</span></span></p>
+    <p class="lr-sum">A memory service backed by a transactional database, combining managed sessions, searchable long-term memory and background memory pipelines built on the MemCurrent research. Internal benchmarks show <mark class="hl">roughly three times as many tasks passed with 31% fewer tokens</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-20">20 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="harnesses persistence" data-text="decoupling the brain from the hands: claude managed agents (part 1 of 4) anthropic at ai engineer harnesses persistent agents why anthropic split an architecture that kept the session, harness and sandbox in one container into three replaceable parts: an append-only session log, a brain (harness and model) and hands (sandboxes and tools). credentials stay out of sandboxes through an egress proxy, and time to first token dropped by about 90%. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=Uv0nAf_7tyU" target="_blank" rel="noopener noreferrer">Decoupling the Brain from the Hands: Claude Managed Agents (Part 1 of 4)</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic at AI Engineer · Video · 18 min<span class="tags"> · Harnesses, Persistent agents</span></span></p>
+    <p class="lr-sum">Why Anthropic <mark class="hl">split an architecture that kept the session, harness and sandbox in one container into three replaceable parts</mark>: an append-only session log, a brain (harness and model) and hands (sandboxes and tools). Credentials stay out of sandboxes through an egress proxy, and time to first token dropped by about 90%.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-12">12 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="harnesses" data-text="building on the codex harness openai at ai engineer harnesses dominik kundel shows how the open-source codex app server protocol lets developers build their own clients on the codex harness. his advice: ship a bundled harness version, defer extra tools, and add developer instructions rather than replacing the base prompt. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=9WiBJRO84yY" target="_blank" rel="noopener noreferrer">Building on the Codex Harness</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>OpenAI at AI Engineer · Video · 18 min<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum">Dominik Kundel shows how the open-source Codex App Server protocol lets developers build their own clients on the Codex harness. His advice: <mark class="hl">ship a bundled harness version, defer extra tools, and add developer instructions rather than replacing the base prompt</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-09">9 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="memory" data-text="context engineering for llm apps: what worked, what didn&#39;t infoq memory a candid build log: a bigger context window didn&#39;t help; memory layers, reranking, summarisation and semantic caching did. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=efxFeiz2Zk4" target="_blank" rel="noopener noreferrer">Context Engineering for LLM Apps: What Worked, What Didn’t</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>InfoQ · Video · 48 min<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">A candid build log: <mark class="hl">a bigger context window didn’t help; memory layers, reranking, summarisation and semantic caching did</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-10-05">5 Oct 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses" data-text="improved token efficiency for longer agent runs cursor harnesses harness changes that cut token costs by 7% with no loss in agent quality, including trimming the system prompt by about 66% and static tool-description tokens by 60%. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://cursor.com/blog/improved-token-efficiency" target="_blank" rel="noopener noreferrer">Improved token efficiency for longer agent runs</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Cursor · Article<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum"><mark class="hl">Harness changes that cut token costs by 7% with no loss in agent quality</mark>, including trimming the system prompt by about 66% and static tool-description tokens by 60%.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-09-23">23 Sep 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="memory agent-databases" data-text="how to give ai agents long-term memory with lakebase and databricks apps databricks memory agent databases databricks builds a stateful agent that stores episodic, semantic and procedural memory in managed postgres and compares it with a stateless one. the case for a transactional store is that agent memory kept transactionally can be inspected, audited and corrected, unlike probabilistic vector similarity. the demo also runs nightly dream jobs that distil conversations into general patterns. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=1mfPqRT5SeE" target="_blank" rel="noopener noreferrer">How to Give AI Agents Long-Term Memory with Lakebase and Databricks Apps</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Databricks · Video · 40 min<span class="tags"> · Memory, Agent databases</span></span></p>
+    <p class="lr-sum">Databricks builds a stateful agent that stores episodic, semantic and procedural memory in managed Postgres and compares it with a stateless one. The case for a transactional store is that <mark class="hl">agent memory kept transactionally can be inspected, audited and corrected, unlike probabilistic vector similarity</mark>. The demo also runs nightly dream jobs that distil conversations into general patterns.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-09-15">15 Sep 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses evals" data-text="patterns and problems in emerging multiagent systems anthropic harnesses evals controlled experiments on multi-agent systems. a multi-agent setup found 266 vulnerabilities against 21 for independent agents, but the same systems struggled with collaborative software development. it catalogues failure modes such as resource flooding, collusion, premature consensus and conformity, and argues stronger models alone do not fix coordination. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/multiagent-systems" target="_blank" rel="noopener noreferrer">Patterns and problems in emerging multiagent systems</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic · Article<span class="tags"> · Harnesses, Evals</span></span></p>
+    <p class="lr-sum">Controlled experiments on multi-agent systems. <mark class="hl">A multi-agent setup found 266 vulnerabilities against 21 for independent agents</mark>, but the same systems struggled with collaborative software development. It catalogues failure modes such as resource flooding, collusion, premature consensus and conformity, and argues stronger models alone do not fix coordination.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-08-13">13 Aug 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory evals" data-text="filesystem-based memory for llm agents: organization, evolution, and sustainability arxiv memory evals a systematic study of agents that keep long-term memory as a directory of markdown files. organised stores roughly halve retrieval cost where material is large, but organisation erodes for all but the strongest management agent, and no agent measured turned organisation into better answers. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2607.26637" target="_blank" rel="noopener noreferrer">Filesystem-Based Memory for LLM Agents: Organization, Evolution, and Sustainability</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Memory, Evals</span></span></p>
+    <p class="lr-sum">A systematic study of agents that keep long-term memory as a directory of markdown files. Organised stores roughly halve retrieval cost where material is large, but organisation erodes for all but the strongest management agent, and <mark class="hl">no agent measured turned organisation into better answers</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-07-29">29 Jul 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="architecture and data model for persistent memory in agentic systems ietf internet-draft memory a provider-independent model for persistent memory: scoped, typed and versioned memory objects, provenance, an append-only event ledger, and embeddings treated as non-authoritative derived state. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://datatracker.ietf.org/doc/html/draft-infantado-agent-memory-architecture-00" target="_blank" rel="noopener noreferrer">Architecture and Data Model for Persistent Memory in Agentic Systems</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>IETF Internet-Draft · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">A provider-independent model for persistent memory: scoped, typed and versioned memory objects, provenance, <mark class="hl">an append-only event ledger, and embeddings treated as non-authoritative derived state</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-07-19">19 Jul 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses evals" data-text="harness engineering for self-improvement lilian weng harnesses evals a survey of how the parts of a harness (workflows, context and memory management, tools, evaluation, permissions) can be tuned so agents improve themselves. argues near-term self-improvement will come through the deployment system rather than changes to model weights, with weak evaluators and reward hacking among the open challenges. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://lilianweng.github.io/posts/2026-07-04-harness/" target="_blank" rel="noopener noreferrer">Harness Engineering for Self-Improvement</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Lilian Weng · Article<span class="tags"> · Harnesses, Evals</span></span></p>
+    <p class="lr-sum">A survey of how the parts of a harness (workflows, context and memory management, tools, evaluation, permissions) can be tuned so agents improve themselves. Argues <mark class="hl">near-term self-improvement will come through the deployment system rather than changes to model weights</mark>, with weak evaluators and reward hacking among the open challenges.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-07-04">4 Jul 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="persistence" data-text="build long-running agents with google&#39;s agentic stack google cloud persistent agents addy osmani argues that long-running agents need durable checkpoints, event-driven dormancy rather than polling, and a separate evaluator. the demo is an onboarding agent that pauses for signatures and a delivery event before resuming its workflow. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=VGpfnbr7rso" target="_blank" rel="noopener noreferrer">Build long-running agents with Google’s Agentic Stack</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Google Cloud · Video · 32 min<span class="tags"> · Persistent agents</span></span></p>
+    <p class="lr-sum">Addy Osmani argues that <mark class="hl">long-running agents need durable checkpoints, event-driven dormancy rather than polling, and a separate evaluator</mark>. The demo is an onboarding agent that pauses for signatures and a delivery event before resuming its workflow.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-06-01">1 Jun 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="video" data-take="0" data-tags="evals" data-text="the agent development lifecycle: build, test, deploy, monitor langchain interrupt evals harrison chase and ankush gola present building, testing, deploying and monitoring agents as one iterative loop, needed because agents take broad inputs and give non-deterministic outputs. includes a database built for agent observability. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.youtube.com/watch?v=jWy39wavbjY" target="_blank" rel="noopener noreferrer">The Agent Development Lifecycle: Build, Test, Deploy, Monitor</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>LangChain Interrupt · Video · 45 min<span class="tags"> · Evals</span></span></p>
+    <p class="lr-sum">Harrison Chase and Ankush Gola present <mark class="hl">building, testing, deploying and monitoring agents as one iterative loop</mark>, needed because agents take broad inputs and give non-deterministic outputs. Includes a database built for agent observability.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-05-19">19 May 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="harnesses memory evals" data-text="is grep all you need? how agent harnesses reshape agentic search arxiv harnesses memory evals compares grep and vector retrieval on a 116-question sample from longmemeval across a custom harness and three vendor command-line agents. grep generally scores higher, while overall results depend strongly on the harness and on how tool output is delivered. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2605.15184" target="_blank" rel="noopener noreferrer">Is Grep All You Need? How Agent Harnesses Reshape Agentic Search</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Harnesses, Memory, Evals</span></span></p>
+    <p class="lr-sum">Compares grep and vector retrieval on a 116-question sample from LongMemEval across a custom harness and three vendor command-line agents. <mark class="hl">Grep generally scores higher, while overall results depend strongly on the harness and on how tool output is delivered</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-05-14">14 May 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="human-inspired memory architecture for llm agents arxiv memory the architecture combines six cognitive mechanisms, including sleep-phase consolidation, interference-based forgetting and reconsolidation, each targeting a failure mode of naive memory accumulation. at 200k tokens on longmemeval, it matched raw retrieval accuracy at 70.1% versus 71.2% within overlapping 95% confidence intervals. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2605.08538" target="_blank" rel="noopener noreferrer">Human-Inspired Memory Architecture for LLM Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">The architecture combines six cognitive mechanisms, including sleep-phase consolidation, interference-based forgetting and reconsolidation, each targeting a failure mode of naive memory accumulation. <mark class="hl">At 200K tokens on LongMemEval, it matched raw retrieval accuracy at 70.1% versus 71.2% within overlapping 95% confidence intervals</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-05-08">8 May 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="magma: a multi-graph based agentic memory architecture for ai agents arxiv (acl 2026) memory magma represents each memory item across orthogonal semantic, temporal, causal and entity graphs, and uses policy-guided traversal to select and structure context according to query intent. experiments on locomo and longmemeval show that magma consistently outperforms state-of-the-art agentic memory systems in long-horizon reasoning tasks. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/abs/2601.03236" target="_blank" rel="noopener noreferrer">MAGMA: A Multi-Graph based Agentic Memory Architecture for AI Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv (ACL 2026) · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">MAGMA represents each memory item across orthogonal semantic, temporal, causal and entity graphs, and uses policy-guided traversal to select and structure context according to query intent. <mark class="hl">Experiments on LoCoMo and LongMemEval show that MAGMA consistently outperforms state-of-the-art agentic memory systems in long-horizon reasoning tasks</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-04-16">16 Apr 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="memory" data-text="multi-agent memory from a computer architecture perspective arxiv memory frames multi-agent memory as cache, memory and i/o layers, and identifies two missing protocols: cache sharing across agents and structured memory access control. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://arxiv.org/html/2603.10062" target="_blank" rel="noopener noreferrer">Multi-Agent Memory from a Computer Architecture Perspective</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>arXiv · Paper<span class="tags"> · Memory</span></span></p>
+    <p class="lr-sum">Frames multi-agent memory as cache, memory and I/O layers, and <mark class="hl">identifies two missing protocols: cache sharing across agents and structured memory access control</mark>.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-03-10">10 Mar 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="memory persistence" data-text="introducing context repositories: git-based memory for coding agents letta memory persistent agents stores an agent&#39;s memory as files in a git repository. folder and file names act as navigation, every change is versioned, and subagents write in separate worktrees and merge back through git. a defragmentation skill reorganises the store into 15 to 25 focused files. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.letta.com/blog/context-repositories/" target="_blank" rel="noopener noreferrer">Introducing Context Repositories: Git-based Memory for Coding Agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Letta · Article<span class="tags"> · Memory, Persistent agents</span></span></p>
+    <p class="lr-sum">Stores an agent’s memory as files in a git repository. <mark class="hl">Folder and file names act as navigation, every change is versioned</mark>, and subagents write in separate worktrees and merge back through git. A defragmentation skill reorganises the store into 15 to 25 focused files.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-02-12">12 Feb 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="paper" data-take="0" data-tags="harnesses evals" data-text="towards a science of scaling agent systems: when and why agent systems work google research harnesses evals a controlled study of 180 agent configurations across four benchmarks and three model families. centralised multi-agent coordination improved parallelisable finance tasks by 80.9%, but multi-agent setups cut performance by 39 to 70% on sequential planning tasks, and independent agents amplified errors up to 17.2 times. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/" target="_blank" rel="noopener noreferrer">Towards a science of scaling agent systems: When and why agent systems work</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Google Research · Paper<span class="tags"> · Harnesses, Evals</span></span></p>
+    <p class="lr-sum">A controlled study of 180 agent configurations across four benchmarks and three model families. Centralised multi-agent coordination improved parallelisable finance tasks by 80.9%, but <mark class="hl">multi-agent setups cut performance by 39 to 70% on sequential planning tasks</mark>, and independent agents amplified errors up to 17.2 times.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-01-28">28 Jan 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="guide" data-take="0" data-tags="evals" data-text="demystifying evals for ai agents anthropic evals anthropic&#39;s guide to evaluating agents. its advice is to start early with 20 to 50 simple tasks drawn from real failures rather than wait for hundreds, with clear success criteria, stable isolated environments, and code-based, model-based and human graders. it also shows how evaluation bugs mislead: opus 4.5 scored 42% on core-bench until grading and scaffold issues were fixed, then 95%. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Anthropic · Guide<span class="tags"> · Evals</span></span></p>
+    <p class="lr-sum">Anthropic’s guide to evaluating agents. Its advice is to <mark class="hl">start early with 20 to 50 simple tasks drawn from real failures</mark> rather than wait for hundreds, with clear success criteria, stable isolated environments, and code-based, model-based and human graders. It also shows how evaluation bugs mislead: Opus 4.5 scored 42% on CORE-Bench until grading and scaffold issues were fixed, then 95%.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-01-09">9 Jan 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses" data-text="dynamic context discovery cursor harnesses describes five ways cursor uses files so the agent pulls context when needed, including long tool responses, chat history and tool descriptions. in an a/b test, runs that called an mcp tool used 46.9% fewer tokens. the post notes that files may not be the final interface. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://cursor.com/blog/dynamic-context-discovery" target="_blank" rel="noopener noreferrer">Dynamic context discovery</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Cursor · Article<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum">Describes five ways Cursor uses files so the agent pulls context when needed, including long tool responses, chat history and tool descriptions. In an A/B test, <mark class="hl">runs that called an MCP tool used 46.9% fewer tokens</mark>. The post notes that files may not be the final interface.</p>
+  </div>
+  <p class="lr-date"><time datetime="2026-01-06">6 Jan 2026</time></p>
+</li><li class="lib-row" data-item data-topic="building-agents" data-pillar="building-agents" data-type="article" data-take="0" data-tags="harnesses" data-text="we removed 80% of our agent&#39;s tools vercel harnesses vercel rebuilt its internal data agent around file access to a semantic layer stored as yaml, markdown and json. on five representative queries success rose from 80% to 100%, with 37% fewer tokens and 3.5 times the speed. it stresses that this worked because the files were already well documented. ">
+  <div class="lr-main">
+    <h3 class="lr-title"><a href="https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools" target="_blank" rel="noopener noreferrer">We removed 80% of our agent’s tools</a></h3>
+    <p class="lr-src"><span class="mark" data-topic="building-agents" aria-hidden="true"></span><span>Vercel · Article<span class="tags"> · Harnesses</span></span></p>
+    <p class="lr-sum">Vercel rebuilt its internal data agent around file access to a semantic layer stored as YAML, Markdown and JSON. <mark class="hl">On five representative queries success rose from 80% to 100%, with 37% fewer tokens and 3.5 times the speed</mark>. It stresses that this worked because the files were already well documented.</p>
+  </div>
+  <p class="lr-date"><time datetime="2025-12-22">22 Dec 2025</time></p>
+</li></ul><p class="sect-more show-all-p"><button type="button" class="more show-all" data-show-all hidden></button></p><p class="empty" data-empty hidden>No sources with this tag yet.</p></div>
+</section>
+</div>
+<nav class="sect topic-pager" aria-label="Other topics">
+  <div class="label"><p class="label-h">More topics</p></div>
+  <div class="sect-body pager"><a href="agents-at-work.html" data-topic="agents-at-work"><span class="pg-k">Previous</span><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span>Agents at Work</a><a href="context-knowledge.html" data-topic="context-knowledge"><span class="pg-k">Next</span><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span>Context &amp; Knowledge</a></div>
+</nav>
+</div>
+</main>
+<footer class="wrap">
+  <section class="sect letter" aria-labelledby="letter-h">
+    <div class="label"><h2 class="label-h" id="letter-h">The weekly letter</h2>Once a week, by email</div>
+    <div class="letter-body">
+      <p class="letter-lede">The week’s Library highlights in one short email.</p>
+      <form class="letter-form" action="https://app.kit.com/forms/10355025/subscriptions" method="post" data-letter>
+        <label class="letter-k" for="letter-email">Email</label>
+        <input id="letter-email" name="email_address" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+        <button class="letter-btn" type="submit">Subscribe</button>
+      </form>
+      <p class="letter-status muted" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <div class="colophon">
+    <p>AC Jones · Notes on agentic AI. Views are my own and do not represent any employer. Linked articles and talks belong to their authors.</p>
+    <p><a href="../feed.xml">RSS feed</a><span aria-hidden="true"> · </span><a href="../about.html">About</a><span aria-hidden="true"> · </span>Set in Literata</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/marks.js" defer></script>
+<script src="../assets/figures.js" defer></script>
+<script src="../assets/dither.js" defer></script>
+
+</body>
+</html>
