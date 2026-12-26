@@ -1,0 +1,183 @@
+/* Marks system and reading pages. Owner: reader_designer.
+   Colour here is only ever Aaron's reading marks, in the pigment of the topic (--c, --hl from styles.css). */
+
+/* ---------- the highlight ---------- */
+mark.hl{
+  color:inherit;background-color:transparent;
+  padding:.03em .14em;margin:0 -.14em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background-image:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 9%, transparent) 0 1px, transparent 1px 3px),
+    linear-gradient(var(--mk), var(--mk));
+  /* computed here, so the tint follows the nearest [data-topic] (a :root --hl would freeze to ink) */
+  --mk:color-mix(in srgb, var(--c) var(--hl-mix,30%), var(--paper));
+  background-size:var(--sweep) 76%, var(--sweep) 76%;
+  background-position:0 64%, 0 64%;
+  background-repeat:no-repeat;
+}
+/* strength per paper stock comes from --hl-mix in styles.css (30% grey, 26% charcoal) */
+@property --sweep{syntax:"<percentage>";inherits:false;initial-value:100%}
+.js-marks mark.hl.is-pending{--sweep:0%}
+.js-marks mark.hl.is-drawing{animation:mk-sweep .42s steps(6,end) both}
+@keyframes mk-sweep{from{--sweep:0%}to{--sweep:100%}}
+
+/* clean page: marks and margin notes are put away */
+.marks-off mark.hl{background:none;padding:0;margin:0}
+.marks-off .mnote,.marks-off .e-margin{visibility:hidden}
+@media (max-width:860px){.marks-off .rp-notes,.marks-off .e-margin{display:none}}
+
+/* ---------- the switch ---------- */
+.marks-switch{
+  display:inline-flex;align-items:center;gap:.5em;min-height:40px;padding:0 .1em;
+  font:inherit;font-size:.9375rem;line-height:1;color:var(--ink);
+  background:none;border:0;cursor:pointer;white-space:nowrap;
+}
+.ms-swatch{display:inline-flex;gap:1px;width:20px;height:11px;padding:1px;border:1px solid var(--ink)}
+.ms-swatch i{flex:1;background:var(--paper)}
+.marks-switch[aria-pressed="true"] .ms-swatch i:nth-child(1){background:var(--building)}
+.marks-switch[aria-pressed="true"] .ms-swatch i:nth-child(2){background:var(--knowledge)}
+.marks-switch[aria-pressed="true"] .ms-swatch i:nth-child(3){background:var(--work)}
+.ms-state{font-style:italic;color:var(--ink-2);min-width:1.4em}
+.marks-switch:hover .ms-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.marks-switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---------- margin notes ---------- */
+.mnote{
+  position:relative;margin:0;padding-left:.95rem;
+  font-style:italic;font-size:.9375rem;line-height:1.5;color:var(--ink-2);
+  hyphens:manual;
+}
+.mnote::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;border-left:2px solid var(--c)}
+.mnote-k{display:block;font-style:normal;font-size:.8125rem;color:var(--ink);margin-bottom:.15rem}
+.mnote a{color:var(--ink)}
+.mnote + .mnote{margin-top:1.4rem}
+
+/* ---------- reading page grid ---------- */
+/* one grid with the shell: same --label, --gutter and --margin as .wrap/.sect/.entry in styles.css */
+.rp,.rp-after,.rp-back,.rp-pager{
+  --lab:var(--label,13.5rem);--mar:var(--margin,15rem);--gap:var(--gutter,clamp(20px,4vw,56px));
+  max-width:84rem;margin-left:auto;margin-right:auto;padding-left:var(--gap);padding-right:var(--gap);
+}
+.rp .rp-row,.rp-row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr) var(--mar);column-gap:var(--gap);align-items:start}
+.rp-txt{max-width:var(--measure,38rem)}
+.rp-lab{grid-column:1;font-size:.9375rem;line-height:1.45;color:var(--ink-2);padding-top:.25rem}
+.rp-lab-b{display:block;font-size:.9375rem;font-weight:600;line-height:1.45;color:var(--ink);margin:0;letter-spacing:0}
+.rp-txt{grid-column:2;min-width:0}
+.rp-mar{grid-column:3;min-width:0}
+.rp-sec{padding-top:2.6rem}
+.rp-sec > .rp-txt{border-top:1px solid var(--rule-soft);padding-top:1.4rem}
+.rp-sec > .rp-lab{padding-top:1.65rem}
+.rp-sec > .rp-mar{padding-top:1.5rem}
+
+.rp-crumbs{padding-top:3rem;font-size:.9375rem;color:var(--ink-2)}
+.rp-crumbs a{color:var(--ink-2)}
+.rp-head{padding-top:1.4rem}
+.rp-kicker{margin:0 0 .7rem;font-size:.9375rem;line-height:1.45;color:var(--ink-2)}
+.rp-dot{display:inline-block;width:.5em;height:.5em;background:var(--c);margin-right:.45em;vertical-align:.08em}
+.rp-title{margin:0;font-size:clamp(2.05rem,1.3rem + 2.3vw,3.1rem);line-height:1.1;font-weight:500;letter-spacing:-.018em;hyphens:none;text-wrap:balance;font-variant-numeric:lining-nums}
+.rp-sub{display:block;margin-top:.55rem;font-size:.6em;line-height:1.3;font-weight:400;font-style:italic;color:var(--ink-2);letter-spacing:-.005em}
+.rp-title-idea{font-size:clamp(2.05rem,1.2rem + 2.6vw,3.3rem)}
+.rp-dek{margin:1rem 0 0;font-size:1.3rem;line-height:1.45;color:var(--ink-2);text-wrap:pretty}
+.rp-head .rp-mar{padding-top:2.35rem}
+.rp-facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;font-size:.9375rem;line-height:1.4}
+.rp-facts dt{color:var(--ink-2)}
+.rp-facts dd{margin:0}
+.rp-facts .rp-tags{color:var(--ink-2)}
+.rp-topics{margin:0;font-size:.9375rem;line-height:1.6}
+.rp-topics-k{display:block;color:var(--ink-2)}
+.rp-topics a{display:table;white-space:nowrap;margin-top:.15rem}
+
+.rp-summary{margin:0;font-size:1.1875rem;line-height:1.6;hyphens:auto;hyphenate-limit-chars:8 4 4}
+.rp-take{font-size:1.25rem;line-height:1.65}
+.rp-take p{margin:0 0 1em;hyphens:auto;hyphenate-limit-chars:8 4 4}
+.rp-take p:last-child{margin-bottom:0}
+.rp-essay{font-size:1.1875rem;line-height:1.66}
+.rp-fig,.rp-plate{margin-top:2rem}
+.rp-fig-m{margin-top:0}
+.rp-txt > .rp-fig{max-width:26rem;margin-left:auto;margin-right:auto}
+.rp-txt > .rp-fig figure,.rp-txt > .rp-fig .fig{width:100%;max-width:none;margin:0}
+.rp-txt > .rp-fig svg{width:100%;height:auto;max-width:none}
+.rp-notes{position:relative}
+.rp-notes .mnote[data-for]{margin-top:0}
+
+.rp-orig{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem}
+.rp-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.1rem;background:var(--ink);color:var(--paper);text-decoration:none;font-size:1rem;line-height:1.2}
+.rp-btn:hover{background:var(--ink);color:var(--paper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.rp-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rp-arrow{width:.75em;height:.75em;flex:none;display:inline-block;margin-left:.3em;vertical-align:.02em}
+.rp-nb{white-space:nowrap}
+.rp-host{font-size:.9375rem;color:var(--ink-2)}
+
+.rp-rel{list-style:none;margin:0;padding:0}
+.rp-rel li{padding:1.05rem 0;border-top:1px solid var(--rule-soft)}
+.rp-rel li:first-child{border-top:0;padding-top:0}
+.rp-rel-meta{margin:0;font-size:.9375rem;line-height:1.45;color:var(--ink-2)}
+.rp-rel-t{display:block;margin-top:.25rem;font-size:1.15rem;line-height:1.32;font-weight:500;text-decoration:none;color:var(--ink)}
+.rp-rel-t:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.rp-rel-s{margin:.3rem 0 0;font-size:1rem;line-height:1.5;color:var(--ink-2)}
+.rp-more{margin:1.1rem 0 0;font-size:.9375rem}
+.rp-back{padding-top:2.6rem;font-size:1rem}
+.rp-back + .rp-pager{padding-top:1.6rem}
+.rp-pager{padding-top:3rem;padding-bottom:1rem}
+.rp-pager .rp-txt{display:flex;justify-content:space-between;gap:2rem;border-top:1px solid var(--ink);padding-top:1rem}
+.rp-pager a{display:block;max-width:48%;text-decoration:none;font-size:1rem;line-height:1.35;color:var(--ink)}
+.rp-pager a[rel="next"]{text-align:right;margin-left:auto}
+.rp-pager a span{display:block;font-size:.9375rem;color:var(--ink-2);margin-bottom:.15rem}
+.rp-pager a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.vh-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- reading progress, as on an e-reader footer ---------- */
+.rp-progress{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--ink);font-size:.8125rem;line-height:1;color:var(--ink-2)}
+.rp-progress-in{max-width:84rem;margin:0 auto;padding:.6rem clamp(20px,4vw,56px);display:flex;align-items:center;gap:1.1rem}
+.rp-p-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22rem;font-style:italic}
+.rp-p-left{white-space:nowrap}
+.rp-p-bar{flex:1;max-width:14rem;height:5px;margin-left:auto;border:1px solid var(--ink);position:relative}
+.rp-p-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:var(--ink)}
+.rp-p-pct{min-width:2.6em;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+body.has-progress{padding-bottom:2.6rem}
+
+/* ---------- e-paper refresh ---------- */
+.ep-refresh{position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--ink);visibility:hidden}
+.ep-refresh.is-on{animation:ep-flash .16s steps(1,end) 1}
+@keyframes ep-flash{0%{visibility:visible;background:var(--ink)}50%{visibility:visible;background:var(--paper)}100%{visibility:hidden}}
+
+/* ---------- narrower screens ---------- */
+@media (max-width:1024px){
+  .rp .rp-row,.rp-row{grid-template-columns:minmax(0,1fr) var(--mar)}
+  .rp-lab{grid-column:1/-1;padding-top:0!important;margin-bottom:.8rem}
+  .rp-lab-b{display:inline;margin-right:.6rem}
+  .rp-txt{grid-column:1}
+  .rp-mar{grid-column:2}
+  .rp-sec > .rp-lab{border-top:1px solid var(--rule-soft);padding-top:1.2rem!important;grid-column:1}
+  .rp-sec > .rp-txt{border-top:0;padding-top:0}
+  .rp-sec > .rp-mar{padding-top:2.9rem}
+  .rp-head .rp-lab{margin-bottom:.6rem}
+  .rp-pager .rp-txt{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .rp .rp-row,.rp-row{display:block}
+  .rp-sec > .rp-mar,.rp-head .rp-mar{padding-top:0;margin-top:1.4rem}
+  .rp-crumbs{padding-top:1.6rem}
+  .rp-sec{padding-top:2.2rem}
+  .rp-facts .dup{display:none}
+  .rp-facts{grid-template-columns:auto 1fr auto 1fr;font-size:.875rem}
+  .rp-facts .rp-tags{grid-column:2 / -1}
+  .page-take .rp-facts{grid-template-columns:auto 1fr;font-size:.9375rem}
+  .page-take .rp-facts .rp-tags{grid-column:auto}
+  .rp-summary{font-size:1.125rem}
+  .rp-why{font-size:1.25rem}
+  .rp-take{font-size:1.15rem}
+  .rp-essay{font-size:1.125rem}
+  .rp-notes .mnote{margin-top:0!important}
+  .rp-notes .mnote + .mnote{margin-top:1.2rem!important}
+  .rp-progress-in{gap:.8rem}
+  .rp-p-title{max-width:9rem}
+}
+@media (max-width:420px){.rp-p-left{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .js-marks mark.hl.is-pending{--sweep:100%}
+  .js-marks mark.hl.is-drawing{animation:none}
+  .ep-refresh.is-on{animation:none}
+}
+@media print{.marks-switch,.rp-progress,.ep-refresh{display:none}}

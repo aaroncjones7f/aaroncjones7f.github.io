@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscribe · AC Jones</title>
+<meta name="description" content="Once a week I send the articles, papers and talks worth your time, with the key line in each one marked.">
+<meta property="og:title" content="Subscribe · AC Jones">
+<meta property="og:description" content="Once a week I send the articles, papers and talks worth your time, with the key line in each one marked.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aaroncjones.com/assets/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="AC Jones · Notes on agentic AI. A library on AI agents, with the key line in each one marked.">
+<meta property="og:site_name" content="AC Jones">
+<meta property="og:url" content="https://aaroncjones.com/subscribe.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aaroncjones.com/assets/share-card.png">
+<meta name="theme-color" content="#E4E1DA">
+<link rel="canonical" href="https://aaroncjones.com/subscribe.html">
+<link rel="alternate" type="application/rss+xml" title="AC Jones" href="./feed.xml">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem('acj-marks')==='off')document.documentElement.classList.add('marks-off')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/styles.css">
+<link rel="stylesheet" href="./assets/marks.css">
+<link rel="stylesheet" href="./assets/figures.css">
+<link rel="stylesheet" href="./assets/dither.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <div class="dateline"><span>Aaron C. Jones, writing from Hong Kong</span><span class="dl-right"><span class="dl-switch"><button type="button" class="marks-switch" data-marks-toggle aria-pressed="true" title="Show or hide my highlights"><span class="ms-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="ms-label">Marks</span><span class="ms-state" aria-hidden="true">on</span></button></span><span><span class="dl-k">Updated </span><time datetime="2026-12-26">26 December 2026</time></span></span></div>
+  <div class="nameplate">
+    <a class="title" href="./index.html"><span class="wordmark">AC Jones</span><span class="tagline">Notes on agentic AI</span></a>
+  </div>
+  <div class="navrow">
+    <nav class="primary" aria-label="Primary"><ul>
+      <li><a href="./library.html">Library</a></li><li><a href="./topics/index.html">Topics</a></li><li><a href="./about.html">About</a></li><li><a href="./subscribe.html" aria-current="page">Subscribe</a></li>
+    </ul></nav>
+    <span class="nav-switch"><button type="button" class="marks-switch" data-marks-toggle aria-pressed="true" title="Show or hide my highlights"><span class="ms-swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="ms-label">Marks</span><span class="ms-state" aria-hidden="true">on</span></button></span>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="sub-split"><section class="sub-left"><h1 class="page-title">The week in agentic&nbsp;AI, in one short email</h1><p class="lede">Once a week I send the articles, papers and talks worth your time, with the key line in each one marked.</p><div class="letter sub-form">      <form class="letter-form" action="https://app.kit.com/forms/10355025/subscriptions" method="post" data-letter>
+        <label class="letter-k" for="letter-email">Email</label>
+        <input id="letter-email" name="email_address" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
+        <button class="letter-btn" type="submit">Subscribe</button>
+      </form>
+      <p class="letter-status muted" role="status" aria-live="polite"></p><p class="sub-fine">Free. You can unsubscribe at any time.</p></div></section>
+<section class="sub-sheet" aria-label="From the letter of 20 December 2026"><p class="sub-date">From the letter of 20 December 2026</p><h2 class="sub-h">This week in brief</h2><div class="sub-brief" data-topic="building-agents"><h3 class="sub-topic"><span class="mark" data-topic="building-agents" aria-hidden="true"></span> Building Agents</h3><p>Evaluation is moving from samples to every run. LangChain’s raven-1 reads whole agent sessions, even millions of tokens long, and is cheap enough to score all production traffic.</p></div><div class="sub-brief" data-topic="context-knowledge"><h3 class="sub-topic"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span> Context &amp; Knowledge</h3><p>Context is becoming governed infrastructure. Databricks moved its ontology into Unity Catalog for any MCP agent, Figma keeps shared context in Git behind human approval, and enriched indexing lifted Genie from 67.8% to 79%.</p></div><div class="sub-brief" data-topic="agents-at-work"><h3 class="sub-topic"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span> Agents at Work</h3><p>Agents at work now report hard numbers. Databricks’ 700+ software factories merged 46,000 PRs in a month, and WhatsApp’s operations agent found the exact root cause for 41% of alerts.</p></div><h2 class="sub-h sub-h2">A pick from each topic</h2><article class="sub-pick" data-topic="building-agents"><p class="sub-topic"><span class="mark" data-topic="building-agents" aria-hidden="true"></span> Building Agents</p><h3 class="e-title"><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">raven-1: a model for evaluating agent trajectories</a></h3><p class="sub-src">LangChain · Release</p><p>LangChain introduces a Trajectory Model built to read whole agent sessions, including ones that run to millions of tokens, and point to the evidence behind each judgment. Because <mark class="hl">it is cheap enough to run on every trajectory, continuous evaluation of all production traffic becomes practical</mark> rather than checking a small sample.</p></article><article class="sub-pick" data-topic="context-knowledge"><p class="sub-topic"><span class="mark" data-topic="context-knowledge" aria-hidden="true"></span> Context &amp; Knowledge</p><h3 class="e-title"><a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai">Introducing Unity Ontology: the open, governed context layer for enterprise AI</a></h3><p class="sub-src">Databricks · Release</p><p>Genie Ontology becomes Unity Ontology and moves into Unity Catalog, so <mark class="hl">the same domains, tags and permissions that govern data now govern the context agents use</mark>. Any MCP-compatible agent can read from it and add what it learns as draft Pages. Ontology Manager is now generally available, and an initial open-source version ships in Unity Catalog OSS.</p></article><article class="sub-pick" data-topic="agents-at-work"><p class="sub-topic"><span class="mark" data-topic="agents-at-work" aria-hidden="true"></span> Agents at Work</p><h3 class="e-title"><a href="https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent">How Databricks runs 700+ software factories on Omnigent</a></h3><p class="sub-src">Databricks · Article</p><p>Databricks defines a software factory as a line that finds work, does it, checks it, hands it to a person to approve and learns from feedback. <mark class="hl">Its 700+ factories merged 46,000 PRs in a month</mark>, from reliability fixes to on-call triage and support escalations. The post covers coordination patterns, workflows that stop agents skipping validation, and memory shared across harnesses.</p></article></section></div>
+</main>
+<footer class="wrap">
+
+  <div class="colophon">
+    <p>AC Jones · Notes on agentic AI. Views are my own and do not represent any employer. Linked articles and talks belong to their authors.</p>
+    <p><a href="./feed.xml">RSS feed</a><span aria-hidden="true"> · </span><a href="./about.html">About</a><span aria-hidden="true"> · </span>Set in Literata</p>
+  </div>
+</footer>
+<script src="./assets/site.js" defer></script>
+<script src="./assets/marks.js" defer></script>
+<script src="./assets/figures.js" defer></script>
+<script src="./assets/dither.js" defer></script>
+
+</body>
+</html>
