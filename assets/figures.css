@@ -1,0 +1,90 @@
+/* Topic figures — hairline isometric drawings on e-paper. Owner: plates_designer. */
+
+.fig {
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+  color: var(--ink, #1F1E1C);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fig--large,
+.fig[role="button"] {
+  cursor: pointer;
+}
+
+.fig[tabindex="0"]:focus-visible {
+  outline: 1.5px solid var(--c, var(--ink, #1F1E1C));
+  outline-offset: 4px;
+}
+
+.fig-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.fig--card .fig-svg {
+  max-height: 152px;
+}
+
+.fig--large .fig-svg {
+  max-height: 240px;
+}
+
+/* Show only the active discrete state layer (works statically with JS off) */
+.fig .fig-state {
+  display: none;
+}
+
+.fig[data-step="0"] .fig-state[data-state="0"],
+.fig[data-step="1"] .fig-state[data-state="1"],
+.fig[data-step="2"] .fig-state[data-state="2"],
+.fig[data-step="3"] .fig-state[data-state="3"],
+.fig[data-step="4"] .fig-state[data-state="4"] {
+  display: inline;
+}
+
+/* Brief stepped e-paper refresh pulse on state change */
+@keyframes fig-eink-step {
+  0% { filter: contrast(1.16) brightness(0.96); }
+  50% { filter: contrast(0.94) brightness(1.02); }
+  100% { filter: none; }
+}
+
+.fig.is-stepping .fig-svg {
+  animation: fig-eink-step 120ms steps(2, end);
+}
+
+/* One-line Literata italic caption, sentence case, plain words */
+.fig-cap {
+  margin: 6px 0 0;
+  font-family: 'Literata', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.84rem;
+  line-height: 1.38;
+  color: var(--ink-2, #4B4843);
+  text-align: center;
+}
+
+.fig--card .fig-cap {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* Clean page (Marks off): drop topic pigment to carbon ink */
+.marks-off .fig,
+.marks-off .fig[data-topic] {
+  --c: var(--ink, #1F1E1C);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig.is-stepping .fig-svg {
+    animation: none;
+  }
+}

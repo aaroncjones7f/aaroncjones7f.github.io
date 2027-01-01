@@ -1,0 +1,67 @@
+/* The year in pages. The stage is grey paper; the dreaming scene turns it to charcoal (--n runs 0 to 1). */
+.rc{position:relative;--stage:color-mix(in srgb,#282724 calc(var(--n,0)*100%),#E4E1DA);color:var(--ink)}
+.rc.is-live{height:1150vh}
+.rc.is-live.is-night{--ink:#ECE8DF;--ink-2:#C2BCB1;--rule:#615C54;--paper:#282724;--building:#86A2C8;--hl-mix:26%;color:var(--ink)}
+.rc-stage{position:relative}
+.rc canvas,.rc-labels,.rc-ctl{display:none}
+.is-live .rc-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stage)}
+.is-live canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.rc-top{position:absolute;z-index:3;top:0;left:0;right:0;padding:26px var(--gutter);display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.rc-mark{font-size:1.6rem;letter-spacing:-.02em;line-height:1;text-decoration:none}
+.rc-top nav{display:flex;gap:4px 28px;flex-wrap:wrap}
+.rc-top nav a{text-decoration:none;font-size:1.0625rem;padding:4px 0}
+.rc-top nav a:hover,.rc-top nav a[aria-current]{text-decoration:underline;text-underline-offset:.22em}
+.rc-back{display:none}
+.is-live .rc-step{position:absolute;z-index:2;left:var(--gutter);top:0;bottom:0;width:min(27rem,34vw);display:flex;align-items:center;opacity:0;pointer-events:none}
+.is-live .rc-step.is-on .rc-words{pointer-events:auto}
+.is-live .rc-still{display:none}
+.rc-title{font-size:clamp(2.6rem,4.6vw,4.5rem);line-height:1.02;letter-spacing:-.025em;margin:0 0 22px;text-wrap:balance}
+.rc-dek{font-size:clamp(1.15rem,1.5vw,1.375rem);line-height:1.45;margin:0;color:var(--ink-2);max-width:25rem}
+.rc-line{font-size:clamp(1.55rem,2.25vw,2.2rem);line-height:1.32;letter-spacing:-.012em;font-weight:400;margin:0;text-wrap:pretty}
+.rc-note{margin:24px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:1rem;line-height:1.5;color:var(--ink-2);max-width:23rem}
+.rc-note a{color:var(--ink);white-space:nowrap}
+.is-live .rc-line mark.hl{--sweep:var(--sw,100%)}
+.is-live .rc-ctl{display:flex;position:absolute;z-index:3;left:var(--gutter);bottom:24px;align-items:center;gap:26px;font-size:1rem}
+.rc-play{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;padding:9px 0 5px;cursor:pointer;min-width:2.8rem;text-align:left}
+.rc-skip{text-decoration-color:var(--rule);padding:9px 0 5px}
+.rc-bar{list-style:none;display:flex;gap:5px;margin:0;padding:0}
+.rc-bar button{display:block;width:26px;height:36px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.rc-bar button::before,.rc-bar i{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:var(--rule)}
+.rc-bar i{background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.is-live .rc-labels{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+.rc-label{position:absolute;left:0;top:0;opacity:0;font-size:1rem;line-height:1.2;font-weight:500;white-space:nowrap;padding:1px 7px 2px;background:var(--stage)}
+.rc-block{font-weight:400;font-style:italic;background:none}
+.rc-card{position:absolute;z-index:3;margin:0;left:var(--gutter);top:calc(50% + 4.6rem);width:min(23rem,34vw);padding-top:14px;border-top:1px solid var(--rule);display:none}
+.is-live[data-k="9"] .rc-card:not([hidden]){display:block}
+.rc-card a{display:block;font-size:1.1875rem;line-height:1.35}
+.rc-card span{display:block;margin-top:6px;font-size:.9375rem;font-style:italic;color:var(--ink-2)}
+.rc-after{background:var(--paper);padding:88px 0 40px;outline:none}
+.rc-after .rp-row{border-top:0}
+.rc-h{font-size:clamp(1.4rem,2vw,1.75rem);line-height:1.2;margin:0 0 14px}
+.rc-date{margin:6px 0 0;font-size:1rem;color:var(--ink-2);font-style:italic}
+.rc-foot{font-size:1rem;color:var(--ink-2);margin:0;max-width:34rem}
+.rc-next .rp-txt{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:1.125rem}
+.rc-next a{padding:4px 0}
+body.page-recap footer{margin-top:0}
+/* the still version: no motion, no script or no WebGL */
+.rc:not(.is-live) .rc-step{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:0 var(--gutter);align-items:center;max-width:84rem;margin:0 auto;padding:36px var(--gutter)}
+.rc:not(.is-live) .rc-step:first-of-type{padding-top:110px}
+.rc:not(.is-live) .rc-still{width:100%;height:auto}
+.rc:not(.is-live) .rc-card{display:none}
+@media (max-width:759px){
+  .rc-top{padding-top:18px}
+  .rc-top nav{display:none}
+  .rc-back{display:block;font-size:1.0625rem;padding:12px 0;margin:-12px 0;text-decoration-color:var(--rule)}
+  .is-live .rc-step{width:auto;right:var(--gutter);align-items:flex-start;padding-top:76px}
+  .rc-line{font-size:clamp(1.4rem,6.3vw,1.7rem);line-height:1.3}
+  .rc-note{margin-top:14px;padding-top:10px;font-size:.9375rem;line-height:1.45}
+  .rc-title{font-size:clamp(2.5rem,12vw,3.2rem);margin-bottom:14px}
+  .is-live .rc-ctl{bottom:14px;gap:18px;font-size:.9375rem;right:var(--gutter)}
+  .rc-bar{flex:1;gap:3px}.rc-bar li{flex:1}.rc-bar button{width:100%}
+  .rc-label{font-size:.875rem;padding:0 4px 1px}
+  .rc-card{top:160px;width:auto;right:var(--gutter);padding-top:10px}
+  .rc:not(.is-live) .rc-step{grid-template-columns:1fr;gap:18px}
+  .rc-after{padding-top:56px}
+  .rc-next .rp-txt{column-gap:20px}
+}
+@media (max-width:759px) and (max-height:700px){.rc-line{font-size:1.3rem}.rc-note{font-size:.875rem}}
